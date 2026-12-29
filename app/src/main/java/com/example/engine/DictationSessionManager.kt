@@ -70,6 +70,8 @@ class DictationSessionManager(
     private val finalizationStarted = AtomicBoolean(false)
     private var activeCallback: ((String) -> Unit)? = null
     @Volatile private var discardRequestedSource: String? = null
+    private var imeDiscardJob: Job? = null
+    private var imeRestartJob: Job? = null
 
     init {
         scope.launch {
@@ -97,6 +99,20 @@ class DictationSessionManager(
         source: String,
         onFinalResult: ((String) -> Unit)? = null,
     ) {
+        if (source == "ime") {
+            val pendingDiscard = imeDiscardJob
+            if (pendingDiscard?.isActive == true) {
+                if (imeRestartJob?.isActive != true) {
+                    imeRestartJob = scope.launch {
+                        awaitImeDiscardBeforeRestart(pendingDiscard)
+                        imeRestartJob = null
+                        start(source, onFinalResult)
+                    }
+                }
+                return
+            }
+        }
+
         if (_state.value.status is DictationStatus.Listening ||
             _state.value.status is DictationStatus.Processing
         ) {
@@ -220,17 +236,19 @@ class DictationSessionManager(
      */
     fun stopAndDiscard(source: String) {
         if (!shouldDiscardImeResult(_state.value.activeSource, source)) return
+        if (imeDiscardJob?.isActive == true) return
         discardRequestedSource = source
         activeCallback = null
+        val jobBeingDiscarded = recordJob
         recorder.stop()
-        scope.launch {
-            // Repeat the stop while startup is in progress too: AudioRecord may not yet
-            // have reached startRecording() when the IME panel is dismissed.
-            while (recordJob?.isActive == true) {
-                if (shouldDiscardImeResult(_state.value.activeSource, source)) recorder.stop()
+        imeDiscardJob = scope.launch {
+            // Keep stopping only the session captured above. A later IME start waits
+            // for this job and cannot replace recordJob while this loop is running.
+            while (jobBeingDiscarded?.isActive == true) {
+                recorder.stop()
                 delay(40)
             }
-            if (discardRequestedSource == source) {
+            if (recordJob === jobBeingDiscarded && discardRequestedSource == source) {
                 if (_state.value.status is DictationStatus.Listening) {
                     runCatching { engine.finish() }
                 }
@@ -240,6 +258,7 @@ class DictationSessionManager(
                     wordTimestamps = emptyList(),
                     activeSource = "in_app",
                 )
+                recordJob = null
                 discardRequestedSource = null
                 finalizationStarted.set(false)
             }
