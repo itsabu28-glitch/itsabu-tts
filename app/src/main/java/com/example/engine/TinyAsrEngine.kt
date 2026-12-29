@@ -235,13 +235,22 @@ class TinyAsrEngine(private val context: Context) {
         freeSessionOnNativeThread()
         committedWords.clear()
         latestPartialWords = emptyList()
-        latestDetectedLanguage = startLang
 
         return@withContext try {
+            val requestedLanguage = startLang?.takeIf { it.isNotBlank() } ?: langs
+            val selectedLanguage = requestedLanguage
+                ?.substringBefore(',')
+                ?.trim()
+                ?.takeIf { it.isNotEmpty() }
+                ?: nativeLanguage(modelsHandle, 0).trim()
+            if (selectedLanguage.isBlank()) {
+                throw IllegalStateException("No language code is available in the loaded tinyasr model")
+            }
+            latestDetectedLanguage = selectedLanguage
+
             val handle = nativeSessionNew(
                 handle = modelsHandle,
-                langs = langs,
-                startLang = startLang,
+                lang = selectedLanguage,
                 beam = beam,
                 lowCpu = lowCpu,
             )
@@ -469,8 +478,7 @@ class TinyAsrEngine(private val context: Context) {
     private external fun nativeLanguage(handle: Long, index: Int): String
     private external fun nativeSessionNew(
         handle: Long,
-        langs: String?,
-        startLang: String?,
+        lang: String,
         beam: Int,
         lowCpu: Boolean,
     ): Long
