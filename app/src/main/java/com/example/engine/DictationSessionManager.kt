@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -68,6 +69,7 @@ class DictationSessionManager(
     private var startTimestampMs: Long = 0L
     private val finalizationStarted = AtomicBoolean(false)
     private var activeCallback: ((String) -> Unit)? = null
+    @Volatile private var discardRequestedSource: String? = null
 
     init {
         scope.launch {
@@ -107,6 +109,8 @@ class DictationSessionManager(
         }
 
         activeCallback = onFinalResult
+        discardRequestedSource = null
+        _state.value = _state.value.copy(activeSource = source)
         recordJob?.cancel()
         recordJob = scope.launch {
             val settings = preferences.settings.first()
@@ -210,6 +214,38 @@ class DictationSessionManager(
         }
     }
 
+    /**
+     * Stops an IME-owned session without committing text, saving history, or invoking
+     * the final-result callback. Existing in-app and bubble flows are unchanged.
+     */
+    fun stopAndDiscard(source: String) {
+        if (!shouldDiscardImeResult(_state.value.activeSource, source)) return
+        discardRequestedSource = source
+        activeCallback = null
+        recorder.stop()
+        scope.launch {
+            // Repeat the stop while startup is in progress too: AudioRecord may not yet
+            // have reached startRecording() when the IME panel is dismissed.
+            while (recordJob?.isActive == true) {
+                if (shouldDiscardImeResult(_state.value.activeSource, source)) recorder.stop()
+                delay(40)
+            }
+            if (discardRequestedSource == source) {
+                if (_state.value.status is DictationStatus.Listening) {
+                    runCatching { engine.finish() }
+                }
+                _state.value = _state.value.copy(
+                    status = DictationStatus.Idle,
+                    partialText = "",
+                    wordTimestamps = emptyList(),
+                    activeSource = "in_app",
+                )
+                discardRequestedSource = null
+                finalizationStarted.set(false)
+            }
+        }
+    }
+
     fun stopAndFinalize() {
         recorder.stop()
         scope.launch {
@@ -228,6 +264,19 @@ class DictationSessionManager(
     }
 
     private suspend fun finalizeInternal(settings: UserSettings, source: String) {
+        if (discardRequestedSource == source) {
+            if (!finalizationStarted.compareAndSet(false, true)) return
+            _state.value = _state.value.copy(status = DictationStatus.Processing)
+            runCatching { engine.finish() }
+            _state.value = _state.value.copy(
+                status = DictationStatus.Idle,
+                partialText = "",
+                wordTimestamps = emptyList(),
+                activeSource = "in_app",
+            )
+            discardRequestedSource = null
+            return
+        }
         if (!finalizationStarted.compareAndSet(false, true)) return
         if (_state.value.status is DictationStatus.Processing) return
         _state.value = _state.value.copy(status = DictationStatus.Processing)
