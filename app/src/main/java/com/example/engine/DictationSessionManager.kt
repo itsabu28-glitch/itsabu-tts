@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 
 sealed interface DictationStatus {
     data object Idle : DictationStatus
@@ -65,7 +66,7 @@ class DictationSessionManager(
 
     private var recordJob: Job? = null
     private var startTimestampMs: Long = 0L
-    @Volatile private var finalizationStarted = false
+    private val finalizationStarted = AtomicBoolean(false)
     private var activeCallback: ((String) -> Unit)? = null
 
     init {
@@ -156,7 +157,7 @@ class DictationSessionManager(
                 return@launch
             }
 
-            finalizationStarted = false
+            finalizationStarted.set(false)
             val sessionOk = engine.start(
                 languageCode = settings.activeLanguageCode,
                 beam = 4,
@@ -214,7 +215,7 @@ class DictationSessionManager(
         scope.launch {
             // Wait for AudioRecord to stop and queued PCM to be decoded in order.
             recordJob?.join()
-            if (_state.value.status is DictationStatus.Listening && !finalizationStarted) {
+            if (_state.value.status is DictationStatus.Listening && !finalizationStarted.get()) {
                 val settings = preferences.settings.first()
                 HapticHelper.tick(context, settings.hapticFeedback)
                 if (!engine.isNativeAvailable) {
@@ -227,8 +228,8 @@ class DictationSessionManager(
     }
 
     private suspend fun finalizeInternal(settings: UserSettings, source: String) {
-        if (finalizationStarted || _state.value.status is DictationStatus.Processing) return
-        finalizationStarted = true
+        if (!finalizationStarted.compareAndSet(false, true)) return
+        if (_state.value.status is DictationStatus.Processing) return
         _state.value = _state.value.copy(status = DictationStatus.Processing)
 
         val result = engine.finish()
