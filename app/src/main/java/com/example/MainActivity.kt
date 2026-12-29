@@ -404,7 +404,6 @@ fun ItsabuTtsRoot(
                                         onOpenLanguages = { currentTab = SadoTab.LANGUAGES },
                                         onOpenOnboarding = viewModel::openOnboarding,
                                         onOpenErrors = viewModel::openCrashScreen,
-                                        onOpenImeSettings = onOpenImeSettings,
                                     )
                                     SadoTab.LANGUAGES -> LanguagesScreen(
                                         allModels = viewModel.allModels,
@@ -443,6 +442,7 @@ fun ItsabuTtsRoot(
                                         onUiLanguageChange = viewModel::setUiLanguage,
                                         onOpenOnboarding = viewModel::openOnboarding,
                                         onOpenErrors = viewModel::openCrashScreen,
+                                        onOpenImeSettings = onOpenImeSettings,
                                     )
                                     SadoTab.ABOUT -> AboutScreen(
                                         snackbarHostState = snackbarHostState,
