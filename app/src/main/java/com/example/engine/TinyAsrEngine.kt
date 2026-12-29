@@ -336,8 +336,8 @@ class TinyAsrEngine(private val context: Context) {
         val uzAsset = "uz.tzf.gz" in assetFiles || "uz.tzf" in assetFiles
         val vadAsset = "silero_vad.onnx.gz" in assetFiles || "silero_vad.onnx" in assetFiles
 
-        val uzReadInfo = modelManager.bundledAssetReadInfo("uz")
-        val vadReadInfo = modelManager.bundledAssetReadInfo("silero_vad")
+        var uzReadInfo = "not loaded"
+        var vadReadInfo = "not loaded"
 
         val libOk = ensureNativeLoaded()
         if (!libOk) {
@@ -359,6 +359,8 @@ class TinyAsrEngine(private val context: Context) {
 
         val ver = version()
         modelManager.ensureBundledModelsExtracted()
+        uzReadInfo = modelManager.bundledAssetReadInfo("uz")
+        vadReadInfo = modelManager.bundledAssetReadInfo("silero_vad")
         val asrFile = modelManager.modelFileByCode("uz")
         val vadFile = modelManager.vadFile()
 
@@ -415,6 +417,8 @@ class TinyAsrEngine(private val context: Context) {
             nativeLibraryDir = nativeDir,
             uzAssetPresent = uzAsset,
             vadAssetPresent = vadAsset,
+            uzAssetReadInfo = uzReadInfo,
+            vadAssetReadInfo = vadReadInfo,
             errorMessage = null,
         )
     }
