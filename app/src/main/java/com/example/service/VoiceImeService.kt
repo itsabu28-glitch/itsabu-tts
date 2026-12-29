@@ -152,12 +152,16 @@ class VoiceImeService : InputMethodService() {
         allowCommit = true
         statusView.text = getString(R.string.ime_status_listening)
         dictation.start(source = "ime", onFinalResult = { text ->
-            if (panelActive && allowCommit && text.isNotBlank()) {
-                currentInputConnection?.commitText(text, 1)
-                allowCommit = false
-                imeSessionRequested = false
-                panelActive = false
-                switchBackToPreviousKeyboard()
+            serviceScope.launch(Dispatchers.Main.immediate) {
+                if (panelActive && allowCommit && text.isNotBlank()) {
+                    val previousCharacter = currentInputConnection?.getTextBeforeCursor(1, 0)?.lastOrNull()
+                    val prefix = if (previousCharacter != null && !previousCharacter.isWhitespace()) " " else ""
+                    currentInputConnection?.commitText(prefix + text, 1)
+                    allowCommit = false
+                    imeSessionRequested = false
+                    panelActive = false
+                    switchBackToPreviousKeyboard()
+                }
             }
         })
     }
