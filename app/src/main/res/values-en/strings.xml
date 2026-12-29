@@ -223,4 +223,17 @@
     <string name="restricted_settings_title">Android 13+ restricted settings</string>
     <string name="restricted_settings_steps">1. Open App info.\n2. Tap the three-dot menu in the top corner.\n3. Choose \"Allow restricted settings\".\n4. Return and enable the Accessibility service.</string>
     <string name="restricted_settings_open_app_info">Open App info</string>
+    <string name="enable_voice_keyboard">Enable voice keyboard</string>
+    <string name="ime_label">itsabu TTS</string>
+    <string name="ime_status_listening">Listening…</string>
+    <string name="ime_status_ready">Voice input</string>
+    <string name="ime_status_processing">Preparing text…</string>
+    <string name="ime_status_no_speech">No speech detected</string>
+    <string name="ime_need_mic_permission">Grant microphone permission in the app</string>
+    <string name="ime_open_app">Open app</string>
+    <string name="ime_mic">Microphone</string>
+    <string name="ime_delete">Delete</string>
+    <string name="ime_space">Space</string>
+    <string name="ime_enter">Enter</string>
+    <string name="ime_back_keyboard">Back to keyboard</string>
 </resources>
