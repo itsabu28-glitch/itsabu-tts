@@ -225,6 +225,7 @@ jobs:
           --tests com.example.ModelManagerStateTest
           --tests com.example.UzbekScriptConverterTest
           --tests com.example.TinyAsrLanguageResolverTest
+          --tests com.example.ImeSessionPolicyTest
           --stacktrace
 
       - name: Build Debug APK
