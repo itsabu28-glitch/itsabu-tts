@@ -201,8 +201,43 @@ jobs:
           echo "> **Warning:** Each CI build uses a new debug key unless debug.keystore is committed. Uninstall the previous app before installing a new APK." >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Diagnose model assets before Gradle
+        run: |
+          set -euo pipefail
+          MODEL_DIR="app/src/main/assets/models"
+          echo "=== ls -la ${MODEL_DIR}/ ==="
+          ls -la "${MODEL_DIR}/"
+          echo "=== sha256sum model files ==="
+          shopt -s nullglob
+          MODEL_FILES=("${MODEL_DIR}"/*)
+          if [ "${#MODEL_FILES[@]}" -eq 0 ]; then
+            echo "ERROR: no files found in ${MODEL_DIR}"
+          else
+            sha256sum "${MODEL_FILES[@]}"
+            echo "=== file model files (gzip validation) ==="
+            file "${MODEL_FILES[@]}"
+          fi
+
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Print APK assets entries
+        if: always()
+        run: |
+          set -euo pipefail
+          echo "=== APK entries beginning with assets/ ==="
+          shopt -s nullglob
+          APKS=(app/build/outputs/apk/debug/*.apk)
+          if [ "${#APKS[@]}" -eq 0 ]; then
+            echo "ERROR: no debug APK found"
+            exit 1
+          fi
+          for apk in "${APKS[@]}"; do
+            echo "--- ${apk} ---"
+            unzip -l "${apk}" | grep -i 'assets' || echo "No assets entries found"
+          done
 
       - name: Verify APK contains native library
         run: |
