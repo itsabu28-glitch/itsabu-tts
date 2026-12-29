@@ -144,6 +144,7 @@ class MainActivity : ComponentActivity() {
                 onOpenOverlaySettings = { openOverlaySettingsSafely() },
                 onOpenAccessibilitySettings = { openAccessibilitySettingsSafely() },
                 onOpenAppInfoSettings = { openAppInfoSettingsSafely() },
+                onOpenImeSettings = { openImeSettingsSafely() },
             )
         }
     }
@@ -185,6 +186,9 @@ class MainActivity : ComponentActivity() {
             fallbackToAppInfo = false,
         )
     }
+
+    private fun openImeSettingsSafely(): Boolean =
+        launchSettingsIntent(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS), "MainActivity.openImeSettings", false)
 
     private fun openAppInfoSettingsSafely(): Boolean {
         return launchSettingsIntent(
@@ -239,6 +243,7 @@ fun ItsabuTtsRoot(
     onOpenOverlaySettings: () -> Boolean,
     onOpenAccessibilitySettings: () -> Boolean,
     onOpenAppInfoSettings: () -> Boolean,
+    onOpenImeSettings: () -> Boolean,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val permissions by viewModel.permissions.collectAsStateWithLifecycle()
@@ -315,6 +320,7 @@ fun ItsabuTtsRoot(
                     onOpenOverlaySettings = { onOpenOverlaySettings() },
                     onOpenAccessibilitySettings = onOpenAccessibilitySettings,
                     onOpenAppInfoSettings = { onOpenAppInfoSettings() },
+                    onOpenImeSettings = onOpenImeSettings,
                     onFinish = viewModel::completeOnboarding,
                 )
             } else {
@@ -398,6 +404,7 @@ fun ItsabuTtsRoot(
                                         onOpenLanguages = { currentTab = SadoTab.LANGUAGES },
                                         onOpenOnboarding = viewModel::openOnboarding,
                                         onOpenErrors = viewModel::openCrashScreen,
+                                        onOpenImeSettings = onOpenImeSettings,
                                     )
                                     SadoTab.LANGUAGES -> LanguagesScreen(
                                         allModels = viewModel.allModels,
