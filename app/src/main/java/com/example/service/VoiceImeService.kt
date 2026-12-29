@@ -14,6 +14,7 @@ import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.LinearLayout
@@ -24,6 +25,7 @@ import com.example.MainActivity
 import com.example.R
 import com.example.SadoApplication
 import com.example.data.models.TinyAsrCatalog
+import com.example.data.prefs.ThemeMode
 import com.example.engine.DictationSnapshot
 import com.example.engine.DictationStatus
 import kotlinx.coroutines.CoroutineScope
@@ -60,6 +62,8 @@ class VoiceImeService : InputMethodService() {
     @Volatile private var continueAfterFinalization = true
     private var imeSessionRequested = false
     private var hapticEnabled = true
+    private var accentColor = 0xFF245CC5.toInt()
+    private var listeningColor = 0xFFC43B45.toInt()
     private var stateJob: kotlinx.coroutines.Job? = null
 
     override fun onCreateInputView(): View {
@@ -70,6 +74,7 @@ class VoiceImeService : InputMethodService() {
         val primaryTextColor = if (dark) 0xFFF3F4F6.toInt() else 0xFF172033.toInt()
         val secondary = if (dark) 0xFFB8C2D2.toInt() else 0xFF566176.toInt()
         val accent = if (dark) 0xFF8AB4F8.toInt() else 0xFF245CC5.toInt()
+        accentColor = accent
 
         rootView = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -260,6 +265,8 @@ class VoiceImeService : InputMethodService() {
         return rootView
     }
 
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         panelActive = true
@@ -311,6 +318,42 @@ class VoiceImeService : InputMethodService() {
             hapticEnabled = settings.hapticFeedback
             val language = TinyAsrCatalog.findByCode(settings.activeLanguageCode)
             languageView.text = language?.nativeName ?: settings.activeLanguageCode
+            applyTheme(settings.themeMode)
+        }
+    }
+
+    private fun applyTheme(mode: ThemeMode) {
+        if (!::rootView.isInitialized) return
+        val dark = when (mode) {
+            ThemeMode.DARK -> true
+            ThemeMode.LIGHT -> false
+            ThemeMode.SYSTEM -> (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+        }
+        val background = if (dark) 0xFF111827.toInt() else 0xFFF4F6FA.toInt()
+        val surface = if (dark) 0xFF1F2937.toInt() else 0xFFFFFFFF.toInt()
+        val foreground = if (dark) 0xFFF3F4F6.toInt() else 0xFF172033.toInt()
+        val secondary = if (dark) 0xFFB8C2D2.toInt() else 0xFF566176.toInt()
+        accentColor = if (dark) 0xFF8AB4F8.toInt() else 0xFF245CC5.toInt()
+        rootView.setBackgroundColor(background)
+        statusView.setTextColor(secondary)
+        partialView.setTextColor(foreground)
+        languageView.setTextColor(secondary)
+        styleActionViews(rootView, surface, foreground, accentColor)
+        val listening = dictation.state.value.status is DictationStatus.Listening &&
+            dictation.state.value.activeSource == "ime"
+        micButton.background = circleDrawable(if (listening) listeningColor else accentColor)
+    }
+
+    private fun styleActionViews(view: View, surface: Int, foreground: Int, accent: Int) {
+        if (view is TextView && view.isClickable && view !== micButton) {
+            view.background = roundedDrawable(surface, 14)
+            view.setTextColor(if (view === micHelpButton) accent else foreground)
+        }
+        if (view is ViewGroup) {
+            for (index in 0 until view.childCount) {
+                styleActionViews(view.getChildAt(index), surface, foreground, accent)
+            }
         }
     }
 
@@ -393,13 +436,13 @@ class VoiceImeService : InputMethodService() {
             val pulse = min(snapshot.amplitude.coerceIn(0f, 1f) * 0.16f, 0.16f)
             micButton.scaleX = 1f + pulse
             micButton.scaleY = 1f + pulse
-            micButton.background = circleDrawable(0xFFC43B45.toInt())
+            micButton.background = circleDrawable(listeningColor)
         } else {
             micButton.text = if (processing) "…" else "🎙"
             micButton.contentDescription = getString(R.string.ime_mic_start)
             micButton.scaleX = 1f
             micButton.scaleY = 1f
-            micButton.background = circleDrawable(if (processing) 0xFF8B95A7.toInt() else 0xFF245CC5.toInt())
+            micButton.background = circleDrawable(if (processing) 0xFF8B95A7.toInt() else accentColor)
         }
 
         when (snapshot.status) {
