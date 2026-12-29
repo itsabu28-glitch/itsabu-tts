@@ -24,8 +24,6 @@ import com.example.MainActivity
 import com.example.R
 import com.example.SadoApplication
 import com.example.data.models.TinyAsrCatalog
-import com.example.data.prefs.ThemeMode
-import com.example.data.prefs.UserSettings
 import com.example.engine.DictationSnapshot
 import com.example.engine.DictationStatus
 import kotlinx.coroutines.CoroutineScope
@@ -65,9 +63,8 @@ class VoiceImeService : InputMethodService() {
     private var stateJob: kotlinx.coroutines.Job? = null
 
     override fun onCreateInputView(): View {
-        val settings = runCatching { container.preferencesManager.settings.first() }.getOrNull()
-        hapticEnabled = settings?.hapticFeedback ?: true
-        val dark = isDarkTheme(settings)
+        val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
         val background = if (dark) 0xFF111827.toInt() else 0xFFF4F6FA.toInt()
         val surface = if (dark) 0xFF1F2937.toInt() else 0xFFFFFFFF.toInt()
         val text = if (dark) 0xFFF3F4F6.toInt() else 0xFF172033.toInt()
@@ -458,13 +455,6 @@ class VoiceImeService : InputMethodService() {
     private fun circleDrawable(color: Int) = GradientDrawable().apply {
         shape = GradientDrawable.OVAL
         setColor(color)
-    }
-
-    private fun isDarkTheme(settings: UserSettings?): Boolean = when (settings?.themeMode) {
-        ThemeMode.DARK -> true
-        ThemeMode.LIGHT -> false
-        else -> (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
     }
 
     private fun tap(view: View) {
