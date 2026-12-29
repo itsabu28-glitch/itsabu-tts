@@ -65,6 +65,7 @@ class DictationSessionManager(
 
     private var recordJob: Job? = null
     private var startTimestampMs: Long = 0L
+    @Volatile private var finalizationStarted = false
     private var activeCallback: ((String) -> Unit)? = null
 
     init {
@@ -155,9 +156,9 @@ class DictationSessionManager(
                 return@launch
             }
 
+            finalizationStarted = false
             val sessionOk = engine.start(
-                langs = null,
-                startLang = null,
+                languageCode = settings.activeLanguageCode,
                 beam = 4,
                 lowCpu = false,
             )
@@ -211,7 +212,9 @@ class DictationSessionManager(
     fun stopAndFinalize() {
         recorder.stop()
         scope.launch {
-            if (_state.value.status is DictationStatus.Listening) {
+            // Wait for AudioRecord to stop and queued PCM to be decoded in order.
+            recordJob?.join()
+            if (_state.value.status is DictationStatus.Listening && !finalizationStarted) {
                 val settings = preferences.settings.first()
                 HapticHelper.tick(context, settings.hapticFeedback)
                 if (!engine.isNativeAvailable) {
@@ -224,7 +227,8 @@ class DictationSessionManager(
     }
 
     private suspend fun finalizeInternal(settings: UserSettings, source: String) {
-        if (_state.value.status is DictationStatus.Processing) return
+        if (finalizationStarted || _state.value.status is DictationStatus.Processing) return
+        finalizationStarted = true
         _state.value = _state.value.copy(status = DictationStatus.Processing)
 
         val result = engine.finish()

@@ -10,7 +10,26 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.zip.ZipFile
 import java.util.concurrent.Executors
+
+/**
+ * Resolve a user-facing language or bundle code to a language present in the model.
+ * Returns null for unsupported input; never silently falls back to language index zero.
+ */
+internal fun resolveTinyAsrLanguage(requestedCode: String, modelLanguages: List<String>): String? {
+    val requested = requestedCode.trim()
+    if (requested.isEmpty() || modelLanguages.isEmpty()) return null
+    modelLanguages.firstOrNull { it.equals(requested, ignoreCase = true) }?.let { return it }
+    if (requested.equals("uz", ignoreCase = true)) {
+        modelLanguages.firstOrNull { it.equals("uz-Latn", ignoreCase = true) }?.let { return it }
+    }
+    val firstBundleCode = requested.substringBefore('-').trim()
+    if (firstBundleCode.isNotEmpty()) {
+        modelLanguages.firstOrNull { it.equals(firstBundleCode, ignoreCase = true) }?.let { return it }
+    }
+    return null
+}
 
 data class WordTimestamp(
     val word: String,
@@ -230,8 +249,7 @@ class TinyAsrEngine(private val context: Context) {
     }
 
     suspend fun start(
-        langs: String? = null,
-        startLang: String? = null,
+        languageCode: String,
         beam: Int = DEFAULT_BEAM,
         lowCpu: Boolean = false,
     ): Boolean = withContext(nativeDispatcher) {
@@ -241,16 +259,15 @@ class TinyAsrEngine(private val context: Context) {
         latestPartialWords = emptyList()
 
         return@withContext try {
-            val requestedLanguage = startLang?.takeIf { it.isNotBlank() } ?: langs
-            val selectedLanguage = requestedLanguage
-                ?.substringBefore(',')
-                ?.trim()
-                ?.takeIf { it.isNotEmpty() }
-                ?: nativeLanguage(modelsHandle, 0).trim()
-            if (selectedLanguage.isBlank()) {
-                throw IllegalStateException("No language code is available in the loaded tinyasr model")
+            val availableLanguages = (0 until nativeLanguageCount(modelsHandle)).mapNotNull { index ->
+                nativeLanguage(modelsHandle, index).takeIf { it.isNotBlank() }
             }
+            val selectedLanguage = resolveTinyAsrLanguage(languageCode, availableLanguages)
+                ?: throw IllegalArgumentException(
+                    "Language '$languageCode' is not supported by this model. Available: " + availableLanguages.joinToString(", "),
+                )
             latestDetectedLanguage = selectedLanguage
+            Log.i(TAG, "Starting tinyasr session with language=$selectedLanguage")
 
             val handle = nativeSessionNew(
                 handle = modelsHandle,
@@ -329,7 +346,19 @@ class TinyAsrEngine(private val context: Context) {
      */
     suspend fun runSelfTest(modelManager: ModelManager): EngineSelfTestReport {
         val nativeDir = context.applicationInfo.nativeLibraryDir.orEmpty()
-        val soInApk = nativeDir.isNotBlank() && File(nativeDir, "libtinyasr_jni.so").exists()
+        val soInApk = runCatching {
+            ZipFile(context.applicationInfo.sourceDir).use { apk ->
+                val entries = apk.entries()
+                var found = false
+                while (entries.hasMoreElements()) {
+                    if (entries.nextElement().name.matches(Regex("lib/[^/]+/libtinyasr_jni\\.so"))) {
+                        found = true
+                        break
+                    }
+                }
+                found
+            }
+        }.getOrDefault(false)
         val assetFiles = runCatching {
             context.assets.list("models")?.toSet().orEmpty()
         }.getOrDefault(emptySet())
@@ -485,7 +514,7 @@ class TinyAsrEngine(private val context: Context) {
     }
 
     private fun defaultThreadCount(): Int =
-        Runtime.getRuntime().availableProcessors().coerceIn(1, 4)
+        Runtime.getRuntime().availableProcessors().coerceIn(1, 2)
 
     // --- JNI declarations mapped to app/src/main/cpp/tinyasr_jni.c ---
     private external fun nativeVersion(): Int
