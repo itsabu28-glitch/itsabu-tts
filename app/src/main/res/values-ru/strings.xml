@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">itsabu TTS</string>
+    <string name="app_tagline">Офлайн голосовой ввод</string>
+
+    <!-- Accessibility & Foreground Service -->
+    <string name="accessibility_service_label">itsabu TTS — Голосовой ввод</string>
+    <string name="accessibility_service_description">Определяет активные текстовые поля для показа плавающего микрофона и вставляет распознанный текст в позицию курсора. Данные не отправляются в интернет.</string>
+    <string name="notification_channel_name">Служба Sado</string>
+    <string name="notification_channel_desc">Постоянное уведомление, пока активна служба плавающего микрофона</string>
+    <string name="notification_title">Sado готов</string>
+    <string name="notification_text">Плавающий микрофон активен для полей ввода</string>
+    <string name="notification_recording_text">Идёт запись речи…</string>
+    <string name="notification_action_stop">Остановить</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_languages">Языки</string>
+    <string name="nav_history">История</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_about">О нас</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_counter">Шаг %1$d из %2$d</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_skip">Позже</string>
+    <string name="onboarding_finish">Начать</string>
+    <string name="onboarding_recheck">Проверить</string>
+    <string name="onboarding_grant">Разрешить</string>
+    <string name="onboarding_open_settings">Открыть настройки</string>
+    <string name="onboarding_status_granted">Выдано</string>
+    <string name="onboarding_status_needed">Нужно</string>
+    <string name="onboarding_status_optional">Опционально</string>
+
+    <string name="onboarding_welcome_title">Добро пожаловать в Sado</string>
+    <string name="onboarding_welcome_body">Пользуйтесь своей клавиатурой Samsung как обычно и диктуйте в любом приложении. Распознавание работает офлайн на устройстве — интернет нужен только для загрузки моделей.</string>
+    <string name="onboarding_feature_offline">100% офлайн и приватно</string>
+    <string name="onboarding_feature_bubble">Плавающая кнопка в любом приложении</string>
+    <string name="onboarding_feature_uzbek">Узбекский (латиница, кириллица, смеш.) и 75+ языков</string>
+
+    <string name="onboarding_mic_title">Доступ к микрофону</string>
+    <string name="onboarding_mic_body">Микрофон включается только по нажатию кнопки или плавающего пузырька. Запись в фоне без вашего участия не ведётся.</string>
+    <string name="onboarding_mic_impact">Если отказать: голосовой ввод не будет работать, но история и модели останутся доступны.</string>
+
+    <string name="onboarding_notif_title">Уведомления</string>
+    <string name="onboarding_notif_body">На Android 13+ нужно для показа постоянного уведомления с кнопкой «Остановить», пока активна служба.</string>
+    <string name="onboarding_notif_impact">Если отказать: приложение продолжит работать, но уведомление со статусом не отобразится.</string>
+
+    <string name="onboarding_overlay_title">Поверх других окон</string>
+    <string name="onboarding_overlay_body">Позволяет показывать плавающий перетаскиваемый микрофон поверх мессенджеров, браузера, заметок и поиска.</string>
+    <string name="onboarding_overlay_impact">Если отказать: диктовка внутри Sado будет работать, но плавающая кнопка не появится в других приложениях.</string>
+
+    <string name="onboarding_accessibility_title">Специальные возможности</string>
+    <string name="onboarding_accessibility_body">Включите службу, чтобы Sado видел фокус на текстовых полях и вставлял текст в позицию курсора. Поля паролей игнорируются.</string>
+    <string name="onboarding_accessibility_impact">Если выключено: кнопка не будет появляться автоматически и текст не вставится в другие приложения.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">itsabu TTS</string>
+    <string name="home_active_language">Язык: %1$s</string>
+    <string name="home_status_ready">Нажмите на микрофон и говорите</string>
+    <string name="home_status_listening">Слушаю… Нажмите для остановки</string>
+    <string name="home_status_processing">Финальная обработка…</string>
+    <string name="home_status_no_speech">Речь не обнаружена. Попробуйте снова.</string>
+    <string name="home_status_offline_badge">Офлайн</string>
+    <string name="home_transcript_placeholder">Здесь появится распознанный текст…</string>
+    <string name="home_partial_label">Предпросмотр</string>
+    <string name="home_action_copy">Копировать</string>
+    <string name="home_action_share">Поделиться</string>
+    <string name="home_action_clear">Очистить</string>
+    <string name="home_action_to_latin">Латиница</string>
+    <string name="home_action_to_cyrillic">Кириллица</string>
+    <string name="home_copied_toast">Скопировано в буфер обмена</string>
+    <string name="home_word_timestamps">Таймкоды слов</string>
+    <string name="home_share_chooser">Поделиться текстом</string>
+    <string name="home_banner_no_model_title">Модель языка не установлена</string>
+    <string name="home_banner_no_model_body">Откройте раздел «Языки», чтобы скачать хотя бы одну модель для офлайн-работы.</string>
+    <string name="home_banner_no_model_action">Скачать модели</string>
+    <string name="home_banner_no_mic_title">Нет разрешения на микрофон</string>
+    <string name="home_banner_no_mic_body">Предоставьте доступ к микрофону для начала диктовки.</string>
+    <string name="home_banner_a11y_disabled_title">Плавающая кнопка отключена</string>
+    <string name="home_banner_a11y_disabled_body">Включите службу специальных возможностей для работы в других приложениях.</string>
+    <string name="home_banner_native_pending_title">Библиотека tinyasr не собрана</string>
+    <string name="home_banner_native_pending_body">Визуализация звука работает. Для полного офлайн-распознавания соберите libtinyasr_jni.so через cargo-ndk (см. README).</string>
+    <string name="home_mic_cd_start">Начать запись</string>
+    <string name="home_mic_cd_stop">Остановить запись</string>
+
+    <!-- Bubble Overlay & Tutorial -->
+    <string name="bubble_cd">Плавающий микрофон Sado</string>
+    <string name="bubble_tutorial_title">Плавающий микрофон готов</string>
+    <string name="bubble_tutorial_body">Нажмите, чтобы говорить, затем нажмите ещё раз или сделайте паузу. Перетащите кнопку к любому краю экрана.</string>
+    <string name="bubble_tutorial_dismiss">Понятно</string>
+    <string name="bubble_fallback_copied">Скопировано: %1$s</string>
+    <string name="bubble_no_model">Сначала скачайте модель в Sado</string>
+    <string name="bubble_no_mic">Нужно разрешение на микрофон</string>
+    <string name="bubble_native_missing">libtinyasr_jni.so не собран (README)</string>
+
+    <!-- Languages Screen -->
+    <string name="languages_title">Языковые модели</string>
+    <string name="languages_subtitle">Модели не вшиты в APK — загружайте только нужные языки по HTTPS.</string>
+    <string name="languages_storage_used">Занято места: %1$s</string>
+    <string name="languages_ready_count">Готово моделей: %1$d</string>
+    <string name="languages_search_hint">Поиск языка…</string>
+    <string name="languages_filter_all">Все</string>
+    <string name="languages_filter_downloaded">Готовые</string>
+    <string name="languages_filter_uzbek">Узбекский</string>
+    <string name="languages_filter_popular">Популярные</string>
+    <string name="languages_status_not_downloaded">Не скачана</string>
+    <string name="languages_status_downloading">Загрузка… %1$d%%</string>
+    <string name="languages_status_verifying">Проверка…</string>
+    <string name="languages_status_extracting">Распаковка…</string>
+    <string name="languages_status_ready">Готово</string>
+    <string name="languages_status_active">Активна</string>
+    <string name="languages_status_error">Ошибка</string>
+    <string name="languages_extracted_size">Занято: %1$s</string>
+    <string name="languages_compressed_size">Архив: %1$s</string>
+    <string name="languages_action_download">Скачать</string>
+    <string name="languages_action_retry">Повторить</string>
+    <string name="languages_action_cancel">Отмена</string>
+    <string name="languages_action_set_active">Выбрать</string>
+    <string name="languages_action_delete">Удалить</string>
+    <string name="languages_delete_confirm_title">Удалить модель</string>
+    <string name="languages_delete_confirm_body">Удалить модель «%1$s» (%2$s) с устройства?</string>
+    <string name="languages_delete_confirm_yes">Удалить</string>
+    <string name="languages_delete_confirm_no">Отмена</string>
+    <string name="languages_empty_downloaded">Нет загруженных моделей</string>
+    <string name="languages_error_network">Ошибка сети. Проверьте подключение и повторите.\nURL: %1$s</string>
+    <string name="languages_error_checksum">Ошибка контрольной суммы. Повторите загрузку.</string>
+    <string name="languages_error_size">Несовпадение размера файла. Повторите загрузку.</string>
+    <string name="languages_error_extract">Не удалось распаковать архив (.gz). Повторите попытку.</string>
+    <string name="languages_error_http">Ошибка сервера (HTTP %1$d).\nURL: %2$s</string>
+
+    <!-- History Screen -->
+    <string name="history_title">История</string>
+    <string name="history_search_hint">Поиск по тексту…</string>
+    <string name="history_save_enabled">Сохранять историю</string>
+    <string name="history_save_desc">Хранится только на этом устройстве</string>
+    <string name="history_clear_all">Очистить всё</string>
+    <string name="history_clear_confirm_title">Очистить историю</string>
+    <string name="history_clear_confirm_body">Удалить все сохранённые записи (%1$d)?</string>
+    <string name="history_empty_title">История пуста</string>
+    <string name="history_empty_body">Ваши диктовки появятся здесь — их можно копировать, отправлять и удалять.</string>
+    <string name="history_disabled_banner">Сохранение истории выключено — новые записи не сохраняются.</string>
+    <string name="history_source_in_app">В приложении</string>
+    <string name="history_source_bubble">Пузырёк</string>
+    <string name="history_action_delete_cd">Удалить запись</string>
+    <string name="history_action_copy_cd">Копировать запись</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_bubble">Плавающий микрофон</string>
+    <string name="settings_bubble_enabled">Включить кнопку</string>
+    <string name="settings_bubble_enabled_desc">Показывать при фокусе на текстовом поле</string>
+    <string name="settings_bubble_size">Размер кнопки</string>
+    <string name="settings_size_small">Малая</string>
+    <string name="settings_size_medium">Средняя</string>
+    <string name="settings_size_large">Большая</string>
+    <string name="settings_open_accessibility">Спец. возможности</string>
+    <string name="settings_open_overlay">Поверх окон</string>
+    <string name="settings_show_tutorial">Повторить обучение</string>
+
+    <string name="settings_section_speech">Речь и текст</string>
+    <string name="settings_auto_punctuation">Автопунктуация</string>
+    <string name="settings_auto_capitalization">Заглавные буквы</string>
+    <string name="settings_voice_commands">Голосовые команды</string>
+    <string name="settings_voice_commands_desc">«точка», «запятая», «новая строка» и др.</string>
+    <string name="settings_script_conversion">Узбекское письмо</string>
+    <string name="settings_script_none">Как есть</string>
+    <string name="settings_script_latin">Латиница</string>
+    <string name="settings_script_cyrillic">Кириллица</string>
+    <string name="settings_silence_timeout">Пауза тишины: %1$d с</string>
+
+    <string name="settings_section_general">Общие</string>
+    <string name="settings_haptic">Виброотклик</string>
+    <string name="settings_history_toggle">Сохранять историю</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Система</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_ui_language">Язык интерфейса</string>
+    <string name="settings_rerun_onboarding">Мастер разрешений</string>
+
+    <string name="settings_section_privacy">Приватность и лицензия</string>
+    <string name="settings_privacy_body">Нет рекламы, аналитики и трекеров. Интернет нужен только для загрузки моделей.</string>
+    <string name="settings_license_body">tinyasr и его модели распространяются под лицензией GPL-3.0-or-later.</string>
+    <string name="settings_engine_status_ready">Нативный движок: Готов (libtinyasr_jni.so)</string>
+    <string name="settings_engine_status_missing">Нативный движок: Не собран (см. README)</string>
+
+    <!-- About Screen -->
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_description">Офлайн инструмент голосового ввода, позволяющий диктовать в любом приложении без смены клавиатуры Samsung. Распознавание выполняется локально на устройстве.</string>
+    <string name="about_social_title">Социальные сети</string>
+    <string name="about_instagram_label">Instagram</string>
+    <string name="about_telegram_profile_label">Telegram профиль</string>
+    <string name="about_telegram_channel_label">Telegram канал</string>
+    <string name="about_whatsapp_label">WhatsApp</string>
+    <string name="about_cd_instagram">Открыть профиль Instagram %1$s</string>
+    <string name="about_cd_telegram_profile">Открыть профиль Telegram %1$s</string>
+    <string name="about_cd_telegram_channel">Открыть канал Telegram %1$s</string>
+    <string name="about_cd_whatsapp">Открыть чат WhatsApp %1$s</string>
+    <string name="about_link_open_failed">Не удалось открыть ссылку: %1$s</string>
+    <string name="about_copy_action">Копировать</string>
+    <string name="about_footer_prefix">Created by </string>
+    <string name="about_footer_brand">ITSABU</string>
+
+    <!-- Crash Reporter & Diagnostics -->
+    <string name="crash_screen_title">Последняя ошибка</string>
+    <string name="crash_action_copy">Копировать</string>
+    <string name="crash_action_clear">Очистить</string>
+    <string name="crash_action_continue">Продолжить</string>
+    <string name="crash_log_empty">Ошибки не зафиксированы.</string>
+    <string name="crash_apk_abis_title">ABI нативных библиотек в APK</string>
+    <string name="crash_apk_abis_none">.so файлы не найдены (папка jniLibs/ пуста).</string>
+    <string name="crash_device_abis_label">ABI устройства: %1$s</string>
+    <string name="settings_errors_entry">Ошибки</string>
+    <string name="native_load_failed_message">Модуль распознавания не загрузился. См. ошибку.</string>
+    <string name="native_view_error_button">Открыть ошибку</string>
+    <string name="crash_action_self_test">Self-test</string>
+    <string name="crash_self_test_running">Проверка…</string>
+    <string name="crash_self_test_title">Проверка нативного движка</string>
+    <string name="crash_missing_so_ci_warning">Bu APK GitHub Actions\'dan chiqmagan. GitHub → Actions → oxirgi yashil run → Artifacts dan APK yuklang.</string>
+
+    <!-- Android 13+ Restricted Settings Guidance -->
+    <string name="restricted_settings_title">Ограниченные настройки Android 13+</string>
+    <string name="restricted_settings_steps">1. Откройте «О приложении» (App info).\n2. Нажмите меню из трёх точек.\n3. Выберите «Разрешить ограниченные настройки».\n4. Вернитесь и включите спец. возможности.</string>
+    <string name="restricted_settings_open_app_info">О приложении</string>
+</resources>

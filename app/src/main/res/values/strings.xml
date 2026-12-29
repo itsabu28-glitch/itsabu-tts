@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">itsabu TTS</string>
+    <string name="app_tagline">Oflayn ovozli matn kiritish</string>
+
+    <!-- Accessibility & Foreground Service -->
+    <string name="accessibility_service_label">itsabu TTS — Ovozli kiritish</string>
+    <string name="accessibility_service_description">Matn kiritish maydonlarini aniqlab, suzuvchi mikrofon pufakchasini ko\'rsatadi va tanib olingan matnni kursor o\'rniga joylashtiradi. Hech qanday ma\'lumot internetga yuborilmaydi.</string>
+    <string name="notification_channel_name">Sado xizmati</string>
+    <string name="notification_channel_desc">Suzuvchi mikrofon faol bo\'lganda ko\'rinadigan doimiy bildirishnoma</string>
+    <string name="notification_title">Sado tayyor</string>
+    <string name="notification_text">Matn maydonida suzuvchi mikrofon pufakchasi faol</string>
+    <string name="notification_recording_text">Ovoz yozib olinmoqda…</string>
+    <string name="notification_action_stop">To\'xtatish</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Asosiy</string>
+    <string name="nav_languages">Tillar</string>
+    <string name="nav_history">Tarix</string>
+    <string name="nav_settings">Sozlamalar</string>
+    <string name="nav_about">Haqida</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_counter">%1$d / %2$d-qadam</string>
+    <string name="onboarding_next">Keyingisi</string>
+    <string name="onboarding_skip">Keyinroq</string>
+    <string name="onboarding_finish">Boshlash</string>
+    <string name="onboarding_recheck">Qayta tekshirish</string>
+    <string name="onboarding_grant">Ruxsat berish</string>
+    <string name="onboarding_open_settings">Sozlamalarni ochish</string>
+    <string name="onboarding_status_granted">Berilgan</string>
+    <string name="onboarding_status_needed">Kerak</string>
+    <string name="onboarding_status_optional">Ixtiyoriy</string>
+
+    <string name="onboarding_welcome_title">Salom! Bu — Sado</string>
+    <string name="onboarding_welcome_body">Samsung klaviaturangizni o\'zgartirmasdan istalgan ilovada ovoz bilan yozing. Barcha tanib olish qurilmangizda oflayn bajariladi — faqat til modellari yuklab olinganda internet kerak.</string>
+    <string name="onboarding_feature_offline">100% oflayn va maxfiy</string>
+    <string name="onboarding_feature_bubble">Istalgan ilovada suzuvchi tugma</string>
+    <string name="onboarding_feature_uzbek">O\'zbek (Lotin, Kirill, Aralash) va 75+ til</string>
+
+    <string name="onboarding_mic_title">Mikrofon ruxsati</string>
+    <string name="onboarding_mic_body">Mikrofon faqat siz tugmani yoki suzuvchi pufakchani bosganingizda ishga tushadi. Fon rejimida hech qachon yozmaydi.</string>
+    <string name="onboarding_mic_impact">Agar rad etilsa: ovozli kiritish ishlamaydi, lekin tarix va modellarni ko\'rishingiz mumkin.</string>
+
+    <string name="onboarding_notif_title">Bildirishnomalar</string>
+    <string name="onboarding_notif_body">Android 13+ tizimida suzuvchi mikrofon xizmati faol bo\'lganda qulay «To\'xtatish» tugmali doimiy bildirishnoma ko\'rsatish uchun kerak.</string>
+    <string name="onboarding_notif_impact">Agar rad etilsa: ilova ishlayveradi, ammo fon xizmati holatini bildirishnoma orqali ko\'ra olmaysiz.</string>
+
+    <string name="onboarding_overlay_title">Ilovalar ustida ko\'rsatish</string>
+    <string name="onboarding_overlay_body">Telegram, brauzer, qidiruv yoki eslatmalarda matn maydoni tanlanganda kichik suzuvchi mikrofon pufakchasini chiqarish uchun kerak.</string>
+    <string name="onboarding_overlay_impact">Agar berilmasa: faqat Sado ilovasining ichidagi diktovka ishlaydi, suzuvchi pufakcha chiqmaydi.</string>
+
+    <string name="onboarding_accessibility_title">Qulaylik xizmati (Accessibility)</string>
+    <string name="onboarding_accessibility_body">Sado matn maydoniga fokus tushganini sezishi va tayyor matnni kursor o\'rniga joylashtirishi uchun ushbu xizmatni yoqing. Parol maydonlari e\'tiborsiz qoldiriladi.</string>
+    <string name="onboarding_accessibility_impact">Agar yoqilmasa: boshqa ilovalarda pufakcha avtomatik ko\'rinmaydi va matn avtomatik joylashtirilmaydi.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">itsabu TTS</string>
+    <string name="home_active_language">Faol til: %1$s</string>
+    <string name="home_status_ready">Gapirish uchun mikrofonni bosing</string>
+    <string name="home_status_listening">Tinglanmoqda… To\'xtatish uchun bosing</string>
+    <string name="home_status_processing">Yakuniy ishlov berilmoqda…</string>
+    <string name="home_status_no_speech">Nutq aniqlanmadi. Qaytadan urinib ko\'ring.</string>
+    <string name="home_status_offline_badge">Oflayn</string>
+    <string name="home_transcript_placeholder">Tanib olingan matn shu yerda jonli ko\'rinadi…</string>
+    <string name="home_partial_label">Jonli qoralama</string>
+    <string name="home_action_copy">Nusxalash</string>
+    <string name="home_action_share">Ulashish</string>
+    <string name="home_action_clear">Tozalash</string>
+    <string name="home_action_to_latin">Lotin</string>
+    <string name="home_action_to_cyrillic">Kirill</string>
+    <string name="home_copied_toast">Matn nusxalandi</string>
+    <string name="home_word_timestamps">So\'z vaqtlari</string>
+    <string name="home_share_chooser">Matnni ulashish</string>
+    <string name="home_banner_no_model_title">Til modeli yuklanmagan</string>
+    <string name="home_banner_no_model_body">Oflayn ishlash uchun «Tillar» bo\'limidan kamida bitta model yuklab oling.</string>
+    <string name="home_banner_no_model_action">Modellarni yuklash</string>
+    <string name="home_banner_no_mic_title">Mikrofon ruxsati berilmagan</string>
+    <string name="home_banner_no_mic_body">Diktovkani boshlash uchun mikrofon ruxsatini yoqing.</string>
+    <string name="home_banner_a11y_disabled_title">Suzuvchi pufakcha o\'chirilgan</string>
+    <string name="home_banner_a11y_disabled_body">Boshqa ilovalarda foydalanish uchun Accessibility xizmatini yoqing.</string>
+    <string name="home_banner_native_pending_title">tinyasr kutubxonasi yig\'ilmagan</string>
+    <string name="home_banner_native_pending_body">Ovoz to\'lqini jonli ishlaydi. To\'liq oflayn tanib olish uchun README bo\'yicha libtinyasr_jni.so faylini cargo-ndk bilan yig\'ing.</string>
+    <string name="home_mic_cd_start">Yozib olishni boshlash</string>
+    <string name="home_mic_cd_stop">Yozib olishni to\'xtatish</string>
+
+    <!-- Bubble Overlay & Tutorial -->
+    <string name="bubble_cd">Sado suzuvchi mikrofon</string>
+    <string name="bubble_tutorial_title">Salom! Bu suzuvchi mikrofon</string>
+    <string name="bubble_tutorial_body">Gapirish uchun bosing, tugatganda yana bosing yoki jim turing. Pufakchani istalgan chekkaga surib qo\'yishingiz mumkin.</string>
+    <string name="bubble_tutorial_dismiss">Tushunarli</string>
+    <string name="bubble_fallback_copied">Matn nusxalandi: %1$s</string>
+    <string name="bubble_no_model">Avval Sado ilovasidan model yuklab oling</string>
+    <string name="bubble_no_mic">Mikrofon ruxsati kerak</string>
+    <string name="bubble_native_missing">libtinyasr_jni.so yig\'ilmagan (README)</string>
+
+    <!-- Languages Screen -->
+    <string name="languages_title">Til modellari</string>
+    <string name="languages_subtitle">Modellar APK ichiga qo\'shilmagan — kerakli tilni HTTPS orqali yuklab oling.</string>
+    <string name="languages_storage_used">Band qilingan xotira: %1$s</string>
+    <string name="languages_ready_count">%1$d ta model tayyor</string>
+    <string name="languages_search_hint">Til qidirish…</string>
+    <string name="languages_filter_all">Barchasi</string>
+    <string name="languages_filter_downloaded">Yuklangan</string>
+    <string name="languages_filter_uzbek">O\'zbek</string>
+    <string name="languages_filter_popular">Mashhur</string>
+    <string name="languages_status_not_downloaded">Yuklanmagan</string>
+    <string name="languages_status_downloading">Yuklanmoqda… %1$d%%</string>
+    <string name="languages_status_verifying">Tekshirilmoqda…</string>
+    <string name="languages_status_extracting">Ochilmoqda…</string>
+    <string name="languages_status_ready">Tayyor</string>
+    <string name="languages_status_active">Faol</string>
+    <string name="languages_status_error">Xatolik</string>
+    <string name="languages_extracted_size">Xotirada: %1$s</string>
+    <string name="languages_compressed_size">Yuklash hajmi: %1$s</string>
+    <string name="languages_action_download">Yuklash</string>
+    <string name="languages_action_retry">Qayta urinish</string>
+    <string name="languages_action_cancel">Bekor</string>
+    <string name="languages_action_set_active">Tanlash</string>
+    <string name="languages_action_delete">O\'chirish</string>
+    <string name="languages_delete_confirm_title">Modelni o\'chirish</string>
+    <string name="languages_delete_confirm_body">«%1$s» modelini (%2$s) qurilmadan o\'chirishni xohlaysizmi?</string>
+    <string name="languages_delete_confirm_yes">O\'chirish</string>
+    <string name="languages_delete_confirm_no">Bekor qilish</string>
+    <string name="languages_empty_downloaded">Hali birorta model yuklab olinmagan</string>
+    <string name="languages_error_network">Tarmoq xatoligi. Internetni tekshirib qayta urinib ko\'ring.\nURL: %1$s</string>
+    <string name="languages_error_checksum">Tekshiruv summasi mos kelmadi. Qayta yuklab ko\'ring.</string>
+    <string name="languages_error_size">Fayl hajmi mos kelmadi. Qayta yuklab ko\'ring.</string>
+    <string name="languages_error_extract">Arxivni ochib bo\'lmadi (.gz). Qayta yuklab ko\'ring.</string>
+    <string name="languages_error_http">Server xatoligi (HTTP %1$d).\nURL: %2$s</string>
+
+    <!-- History Screen -->
+    <string name="history_title">Tarix</string>
+    <string name="history_search_hint">Matn bo\'yicha qidirish…</string>
+    <string name="history_save_enabled">Tarixni saqlash</string>
+    <string name="history_save_desc">Barcha yozuvlar faqat shu qurilmada saqlanadi</string>
+    <string name="history_clear_all">Hammasini o\'chirish</string>
+    <string name="history_clear_confirm_title">Tarixni tozalash</string>
+    <string name="history_clear_confirm_body">Saqlangan barcha %1$d ta yozuvni o\'chirmoqchimisiz?</string>
+    <string name="history_empty_title">Tarix bo\'sh</string>
+    <string name="history_empty_body">Ovozli yozuvlaringiz shu yerda ko\'rinadi. Istalgan vaqtda nusxalash, ulashish yoki o\'chirish mumkin.</string>
+    <string name="history_disabled_banner">Tarixni saqlash o\'chirilgan — yangi yozuvlar saqlanmaydi.</string>
+    <string name="history_source_in_app">Ilovada</string>
+    <string name="history_source_bubble">Pufakcha</string>
+    <string name="history_action_delete_cd">Yozuvni o\'chirish</string>
+    <string name="history_action_copy_cd">Yozuvni nusxalash</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Sozlamalar</string>
+    <string name="settings_section_bubble">Suzuvchi mikrofon</string>
+    <string name="settings_bubble_enabled">Pufakchani yoqish</string>
+    <string name="settings_bubble_enabled_desc">Matn maydoniga fokus tushganda pufakcha chiqadi</string>
+    <string name="settings_bubble_size">Pufakcha o\'lchami</string>
+    <string name="settings_size_small">Kichik</string>
+    <string name="settings_size_medium">O\'rta</string>
+    <string name="settings_size_large">Katta</string>
+    <string name="settings_open_accessibility">Accessibility sozlamalari</string>
+    <string name="settings_open_overlay">Ilovalar ustida ko\'rsatish</string>
+    <string name="settings_show_tutorial">Qo\'llanmani qayta ko\'rsatish</string>
+
+    <string name="settings_section_speech">Nutq va matn</string>
+    <string name="settings_auto_punctuation">Avtomatik tinish belgilari</string>
+    <string name="settings_auto_capitalization">Avtomatik bosh harflar</string>
+    <string name="settings_voice_commands">Ovozli buyruqlar</string>
+    <string name="settings_voice_commands_desc">«nuqta», «vergul», «yangi qator» va boshqalar</string>
+    <string name="settings_script_conversion">O\'zbek yozuvi</string>
+    <string name="settings_script_none">Aslicha</string>
+    <string name="settings_script_latin">Lotin</string>
+    <string name="settings_script_cyrillic">Kirill</string>
+    <string name="settings_silence_timeout">Jimlik kutish vaqti: %1$d s</string>
+
+    <string name="settings_section_general">Umumiy</string>
+    <string name="settings_haptic">Tebranish (Haptic)</string>
+    <string name="settings_history_toggle">Tarixni saqlash</string>
+    <string name="settings_theme">Mavzu</string>
+    <string name="settings_theme_system">Tizim</string>
+    <string name="settings_theme_light">Yorug\'</string>
+    <string name="settings_theme_dark">Qorong\'u</string>
+    <string name="settings_ui_language">Interfeys tili</string>
+    <string name="settings_rerun_onboarding">Ruxsatlar ustasi</string>
+
+    <string name="settings_section_privacy">Maxfiylik va litsenziya</string>
+    <string name="settings_privacy_body">Reklama, analitika va kuzatuv SDK yo\'q. Internet faqat model yuklash uchun ishlatiladi.</string>
+    <string name="settings_license_body">tinyasr va uning modellari GPL-3.0-or-later litsenziyasi ostida tarqatiladi.</string>
+    <string name="settings_engine_status_ready">Mahalliy dvigatel: Tayyor (libtinyasr_jni.so)</string>
+    <string name="settings_engine_status_missing">Mahalliy dvigatel: Yig\'ilmagan (README ga qarang)</string>
+
+    <!-- About Screen -->
+    <string name="about_version">Versiya %1$s</string>
+    <string name="about_description">Samsung klaviaturangizni o\'zgartirmasdan istalgan ilovada oflayn ovoz bilan matn kiritish vositasi. Barcha nutqni tanib olish qurilmangizda mahalliy bajariladi.</string>
+    <string name="about_social_title">Ijtimoiy tarmoqlar</string>
+    <string name="about_instagram_label">Instagram</string>
+    <string name="about_telegram_profile_label">Telegram profil</string>
+    <string name="about_telegram_channel_label">Telegram kanal</string>
+    <string name="about_whatsapp_label">WhatsApp</string>
+    <string name="about_cd_instagram">Instagram profilini ochish %1$s</string>
+    <string name="about_cd_telegram_profile">Telegram profilini ochish %1$s</string>
+    <string name="about_cd_telegram_channel">Telegram kanalini ochish %1$s</string>
+    <string name="about_cd_whatsapp">WhatsApp chatini ochish %1$s</string>
+    <string name="about_link_open_failed">Havolani ochib bo\'lmadi: %1$s</string>
+    <string name="about_copy_action">Nusxalash</string>
+    <string name="about_footer_prefix">Created by </string>
+    <string name="about_footer_brand">ITSABU</string>
+
+    <!-- Crash Reporter & Diagnostics -->
+    <string name="crash_screen_title">Oxirgi xato</string>
+    <string name="crash_action_copy">Nusxa olish</string>
+    <string name="crash_action_clear">Tozalash</string>
+    <string name="crash_action_continue">Davom etish</string>
+    <string name="crash_log_empty">Hech qanday xato qayd etilmagan.</string>
+    <string name="crash_apk_abis_title">APK ichidagi native ABI lar</string>
+    <string name="crash_apk_abis_none">Hech qanday .so fayl topilmadi (jniLibs/ bo\'sh).</string>
+    <string name="crash_device_abis_label">Qurilma ABI lari: %1$s</string>
+    <string name="settings_errors_entry">Xatolar</string>
+    <string name="native_load_failed_message">Ovozni tanish moduli yuklanmadi. Xatoni ko\'ring.</string>
+    <string name="native_view_error_button">Xatoni ko\'rish</string>
+    <string name="crash_action_self_test">Self-test</string>
+    <string name="crash_self_test_running">Tekshirilmoqda…</string>
+    <string name="crash_self_test_title">Native dvigatel tekshiruvi</string>
+    <string name="crash_missing_so_ci_warning">Bu APK GitHub Actions\'dan chiqmagan. GitHub → Actions → oxirgi yashil run → Artifacts dan APK yuklang.</string>
+
+    <!-- Android 13+ Restricted Settings Guidance -->
+    <string name="restricted_settings_title">Android 13+ cheklangan sozlamalar</string>
+    <string name="restricted_settings_steps">1. Ilova ma\'lumotlarini oching (App info).\n2. Yuqoridagi uch nuqtali menyuni bosing.\n3. «Allow restricted settings» bandini tanlang.\n4. Qaytib kelib, qulaylik xizmatini yoqing.</string>
+    <string name="restricted_settings_open_app_info">Ilova ma\'lumotlarini ochish</string>
+</resources>

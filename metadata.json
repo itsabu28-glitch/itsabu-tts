@@ -1,0 +1,6 @@
+{
+  "name": "itsabu TTS",
+  "description": "Oflayn ovozli matn kiritish vositasi — suzuvchi mikrofon va tinyasr asosida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

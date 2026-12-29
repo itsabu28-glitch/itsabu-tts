@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "description": "Extensible per-language spoken voice command mappings for Sado post-processing.",
+  "languages": {
+    "uz-latn": [
+      { "phrase": "yangi qator", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "yangi xatboshi", "replacement": "\n\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "so'roq belgisi", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "undov belgisi", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ikki nuqta", "replacement": ":", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "nuqtali vergul", "replacement": ";", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ko'p nuqta", "replacement": "...", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "nuqta", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "vergul", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "so'roq", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "undov", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "tire", "replacement": " —", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "defis", "replacement": "-", "trimSpaceBefore": true, "trimSpaceAfter": true }
+    ],
+    "uz-mix": [
+      { "phrase": "yangi qator", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "янги қатор", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "nuqta", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "нуқта", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "vergul", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "вергул", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "so'roq", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "сўроқ", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "undov", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ундов", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ],
+    "uz-cyrl": [
+      { "phrase": "янги қатор", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "янги хатбоши", "replacement": "\n\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "сўроқ белгиси", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ундов белгиси", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "икки нуқта", "replacement": ":", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "нуқтали вергул", "replacement": ";", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "нуқта", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "вергул", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "сўроқ", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ундов", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ],
+    "en": [
+      { "phrase": "new paragraph", "replacement": "\n\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "new line", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "question mark", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "exclamation mark", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "exclamation point", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "semicolon", "replacement": ";", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "colon", "replacement": ":", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "full stop", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "period", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "comma", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ellipsis", "replacement": "...", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ],
+    "ru": [
+      { "phrase": "новый абзац", "replacement": "\n\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "новая строка", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "вопросительный знак", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "восклицательный знак", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "точка с запятой", "replacement": ";", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "двоеточие", "replacement": ":", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "многоточие", "replacement": "...", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "точка", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "запятая", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "тире", "replacement": " —", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ],
+    "tr": [
+      { "phrase": "yeni paragraf", "replacement": "\n\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "yeni satır", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "soru işareti", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "ünlem işareti", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "iki nokta", "replacement": ":", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "noktalı virgül", "replacement": ";", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "nokta", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "virgül", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ],
+    "kk": [
+      { "phrase": "жаңа жол", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "нүкте", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "үтір", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "сұрақ белгісі", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "леп белгісі", "replacement": "!", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ],
+    "ky": [
+      { "phrase": "жаңы сап", "replacement": "\n", "trimSpaceBefore": true, "trimSpaceAfter": true },
+      { "phrase": "чекит", "replacement": ".", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "үтүр", "replacement": ",", "trimSpaceBefore": true, "trimSpaceAfter": false },
+      { "phrase": "суроо белгиси", "replacement": "?", "trimSpaceBefore": true, "trimSpaceAfter": false }
+    ]
+  }
+}

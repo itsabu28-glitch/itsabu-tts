@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">itsabu TTS</string>
+    <string name="app_tagline">Offline voice-to-text typing</string>
+
+    <!-- Accessibility & Foreground Service -->
+    <string name="accessibility_service_label">itsabu TTS — Voice Input</string>
+    <string name="accessibility_service_description">Detects focused text fields to show a floating microphone bubble and inserts transcribed text at the cursor. Nothing is sent over the internet.</string>
+    <string name="notification_channel_name">Sado Service</string>
+    <string name="notification_channel_desc">Persistent notification while the floating microphone bubble is active</string>
+    <string name="notification_title">Sado is ready</string>
+    <string name="notification_text">Floating microphone bubble is active for text fields</string>
+    <string name="notification_recording_text">Listening for speech…</string>
+    <string name="notification_action_stop">Stop</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_languages">Languages</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_about">About</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_counter">Step %1$d of %2$d</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_skip">Later</string>
+    <string name="onboarding_finish">Get started</string>
+    <string name="onboarding_recheck">Re-check</string>
+    <string name="onboarding_grant">Allow</string>
+    <string name="onboarding_open_settings">Open Settings</string>
+    <string name="onboarding_status_granted">Granted</string>
+    <string name="onboarding_status_needed">Needed</string>
+    <string name="onboarding_status_optional">Optional</string>
+
+    <string name="onboarding_welcome_title">Welcome to Sado</string>
+    <string name="onboarding_welcome_body">Keep your Samsung keyboard unchanged and dictate in any app with a floating mic bubble. All recognition runs offline on your device — internet is only used to download models.</string>
+    <string name="onboarding_feature_offline">100% offline and private</string>
+    <string name="onboarding_feature_bubble">Floating bubble in any app</string>
+    <string name="onboarding_feature_uzbek">Uzbek (Latin, Cyrillic, Mixed) &amp; 75+ languages</string>
+
+    <string name="onboarding_mic_title">Microphone access</string>
+    <string name="onboarding_mic_body">The microphone only runs when you explicitly tap the button or floating bubble. It never records in the background.</string>
+    <string name="onboarding_mic_impact">If denied: voice recording will not work, though you can still browse history and models.</string>
+
+    <string name="onboarding_notif_title">Notifications</string>
+    <string name="onboarding_notif_body">Needed on Android 13+ to display a persistent notification with a quick Stop action while the bubble service is active.</string>
+    <string name="onboarding_notif_impact">If denied: the app still works, but you will not see the persistent status notification.</string>
+
+    <string name="onboarding_overlay_title">Display over other apps</string>
+    <string name="onboarding_overlay_body">Allows Sado to draw the small draggable microphone bubble over messengers, browsers, notes, and search bars.</string>
+    <string name="onboarding_overlay_impact">If denied: in-app dictation still works, but the floating bubble cannot appear over other apps.</string>
+
+    <string name="onboarding_accessibility_title">Accessibility service</string>
+    <string name="onboarding_accessibility_body">Enable this service so Sado detects focused editable fields and inserts transcribed text at the cursor. Password fields are ignored.</string>
+    <string name="onboarding_accessibility_impact">If disabled: the bubble will not appear automatically and text cannot be pasted into other apps.</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">itsabu TTS</string>
+    <string name="home_active_language">Active: %1$s</string>
+    <string name="home_status_ready">Tap the microphone to speak</string>
+    <string name="home_status_listening">Listening… Tap again to stop</string>
+    <string name="home_status_processing">Running final pass…</string>
+    <string name="home_status_no_speech">No speech detected. Please try again.</string>
+    <string name="home_status_offline_badge">Offline</string>
+    <string name="home_transcript_placeholder">Your live transcript will appear here…</string>
+    <string name="home_partial_label">Live preview</string>
+    <string name="home_action_copy">Copy</string>
+    <string name="home_action_share">Share</string>
+    <string name="home_action_clear">Clear</string>
+    <string name="home_action_to_latin">Latin</string>
+    <string name="home_action_to_cyrillic">Cyrillic</string>
+    <string name="home_copied_toast">Copied to clipboard</string>
+    <string name="home_word_timestamps">Word timestamps</string>
+    <string name="home_share_chooser">Share transcript</string>
+    <string name="home_banner_no_model_title">No language model installed</string>
+    <string name="home_banner_no_model_body">Open the Languages tab to download at least one model for offline recognition.</string>
+    <string name="home_banner_no_model_action">Download models</string>
+    <string name="home_banner_no_mic_title">Microphone permission missing</string>
+    <string name="home_banner_no_mic_body">Grant microphone permission to start dictating.</string>
+    <string name="home_banner_a11y_disabled_title">Floating bubble is disabled</string>
+    <string name="home_banner_a11y_disabled_body">Enable the Accessibility service to use Sado inside other apps.</string>
+    <string name="home_banner_native_pending_title">tinyasr native library not built</string>
+    <string name="home_banner_native_pending_body">Live audio waveform works. To enable full offline recognition, build libtinyasr_jni.so with cargo-ndk following the README.</string>
+    <string name="home_mic_cd_start">Start recording</string>
+    <string name="home_mic_cd_stop">Stop recording</string>
+
+    <!-- Bubble Overlay & Tutorial -->
+    <string name="bubble_cd">Sado floating microphone</string>
+    <string name="bubble_tutorial_title">Meet your floating mic</string>
+    <string name="bubble_tutorial_body">Tap to speak, then tap again or pause to finish. Drag the bubble to any edge and it will remember the spot.</string>
+    <string name="bubble_tutorial_dismiss">Got it</string>
+    <string name="bubble_fallback_copied">Copied text: %1$s</string>
+    <string name="bubble_no_model">Download a model in Sado first</string>
+    <string name="bubble_no_mic">Microphone permission needed</string>
+    <string name="bubble_native_missing">libtinyasr_jni.so not built (see README)</string>
+
+    <!-- Languages Screen -->
+    <string name="languages_title">Languages</string>
+    <string name="languages_subtitle">Models are not bundled in the APK — download only the languages you need over HTTPS.</string>
+    <string name="languages_storage_used">Storage used: %1$s</string>
+    <string name="languages_ready_count">%1$d models ready</string>
+    <string name="languages_search_hint">Search language…</string>
+    <string name="languages_filter_all">All</string>
+    <string name="languages_filter_downloaded">Ready</string>
+    <string name="languages_filter_uzbek">Uzbek</string>
+    <string name="languages_filter_popular">Popular</string>
+    <string name="languages_status_not_downloaded">Not downloaded</string>
+    <string name="languages_status_downloading">Downloading… %1$d%%</string>
+    <string name="languages_status_verifying">Verifying…</string>
+    <string name="languages_status_extracting">Extracting…</string>
+    <string name="languages_status_ready">Ready</string>
+    <string name="languages_status_active">Active</string>
+    <string name="languages_status_error">Failed</string>
+    <string name="languages_extracted_size">Used: %1$s</string>
+    <string name="languages_compressed_size">Download: %1$s</string>
+    <string name="languages_action_download">Download</string>
+    <string name="languages_action_retry">Retry</string>
+    <string name="languages_action_cancel">Cancel</string>
+    <string name="languages_action_set_active">Use</string>
+    <string name="languages_action_delete">Delete</string>
+    <string name="languages_delete_confirm_title">Delete model</string>
+    <string name="languages_delete_confirm_body">Remove \"%1$s\" (%2$s) from device storage?</string>
+    <string name="languages_delete_confirm_yes">Delete</string>
+    <string name="languages_delete_confirm_no">Cancel</string>
+    <string name="languages_empty_downloaded">No models downloaded yet</string>
+    <string name="languages_error_network">Network error. Check your connection and retry.\nURL: %1$s</string>
+    <string name="languages_error_checksum">Checksum verification failed. Please retry.</string>
+    <string name="languages_error_size">Downloaded file size mismatch. Please retry.</string>
+    <string name="languages_error_extract">Failed to extract archive (.gz). Please retry.</string>
+    <string name="languages_error_http">Server returned HTTP %1$d.\nURL: %2$s</string>
+
+    <!-- History Screen -->
+    <string name="history_title">History</string>
+    <string name="history_search_hint">Search transcripts…</string>
+    <string name="history_save_enabled">Save history</string>
+    <string name="history_save_desc">Stored strictly on this device</string>
+    <string name="history_clear_all">Clear all</string>
+    <string name="history_clear_confirm_title">Clear history</string>
+    <string name="history_clear_confirm_body">Delete all %1$d saved transcripts?</string>
+    <string name="history_empty_title">No transcripts yet</string>
+    <string name="history_empty_body">Your dictated notes appear here so you can copy, share, or remove them anytime.</string>
+    <string name="history_disabled_banner">History saving is off — new transcripts will not be stored.</string>
+    <string name="history_source_in_app">In-app</string>
+    <string name="history_source_bubble">Bubble</string>
+    <string name="history_action_delete_cd">Delete transcript</string>
+    <string name="history_action_copy_cd">Copy transcript</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_bubble">Floating microphone</string>
+    <string name="settings_bubble_enabled">Enable bubble</string>
+    <string name="settings_bubble_enabled_desc">Show bubble whenever a text field is focused</string>
+    <string name="settings_bubble_size">Bubble size</string>
+    <string name="settings_size_small">Small</string>
+    <string name="settings_size_medium">Medium</string>
+    <string name="settings_size_large">Large</string>
+    <string name="settings_open_accessibility">Accessibility settings</string>
+    <string name="settings_open_overlay">Overlay permission</string>
+    <string name="settings_show_tutorial">Replay bubble tutorial</string>
+
+    <string name="settings_section_speech">Speech &amp; text</string>
+    <string name="settings_auto_punctuation">Auto-punctuation</string>
+    <string name="settings_auto_capitalization">Auto-capitalization</string>
+    <string name="settings_voice_commands">Voice commands</string>
+    <string name="settings_voice_commands_desc">\"period\", \"comma\", \"new line\", and more</string>
+    <string name="settings_script_conversion">Uzbek script output</string>
+    <string name="settings_script_none">As-is</string>
+    <string name="settings_script_latin">Latin</string>
+    <string name="settings_script_cyrillic">Cyrillic</string>
+    <string name="settings_silence_timeout">Silence timeout: %1$d s</string>
+
+    <string name="settings_section_general">General</string>
+    <string name="settings_haptic">Haptic feedback</string>
+    <string name="settings_history_toggle">Save history</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_ui_language">App language</string>
+    <string name="settings_rerun_onboarding">Permission setup</string>
+
+    <string name="settings_section_privacy">Privacy &amp; license</string>
+    <string name="settings_privacy_body">No ads, no analytics, no tracking SDKs. Internet is used only for model downloads.</string>
+    <string name="settings_license_body">tinyasr and its models are licensed under GPL-3.0-or-later.</string>
+    <string name="settings_engine_status_ready">Native engine: Ready (libtinyasr_jni.so)</string>
+    <string name="settings_engine_status_missing">Native engine: Not built yet (see README)</string>
+
+    <!-- About Screen -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">An offline voice-to-text tool that lets you dictate inside any app while keeping your Samsung keyboard unchanged. All speech recognition runs locally on your device.</string>
+    <string name="about_social_title">Social links</string>
+    <string name="about_instagram_label">Instagram</string>
+    <string name="about_telegram_profile_label">Telegram profile</string>
+    <string name="about_telegram_channel_label">Telegram channel</string>
+    <string name="about_whatsapp_label">WhatsApp</string>
+    <string name="about_cd_instagram">Open Instagram profile %1$s</string>
+    <string name="about_cd_telegram_profile">Open Telegram profile %1$s</string>
+    <string name="about_cd_telegram_channel">Open Telegram channel %1$s</string>
+    <string name="about_cd_whatsapp">Open WhatsApp chat %1$s</string>
+    <string name="about_link_open_failed">Could not open link: %1$s</string>
+    <string name="about_copy_action">Copy</string>
+    <string name="about_footer_prefix">Created by </string>
+    <string name="about_footer_brand">ITSABU</string>
+
+    <!-- Crash Reporter & Diagnostics -->
+    <string name="crash_screen_title">Last error</string>
+    <string name="crash_action_copy">Copy</string>
+    <string name="crash_action_clear">Clear</string>
+    <string name="crash_action_continue">Continue</string>
+    <string name="crash_log_empty">No errors have been recorded.</string>
+    <string name="crash_apk_abis_title">Packaged APK native ABIs</string>
+    <string name="crash_apk_abis_none">No .so files packaged (jniLibs/ is empty).</string>
+    <string name="crash_device_abis_label">Device ABIs: %1$s</string>
+    <string name="settings_errors_entry">Errors</string>
+    <string name="native_load_failed_message">Speech module failed to load. See the error.</string>
+    <string name="native_view_error_button">View error</string>
+    <string name="crash_action_self_test">Self-test</string>
+    <string name="crash_self_test_running">Running self-test…</string>
+    <string name="crash_self_test_title">Native engine self-test</string>
+    <string name="crash_missing_so_ci_warning">Bu APK GitHub Actions\'dan chiqmagan. GitHub → Actions → oxirgi yashil run → Artifacts dan APK yuklang.</string>
+
+    <!-- Android 13+ Restricted Settings Guidance -->
+    <string name="restricted_settings_title">Android 13+ restricted settings</string>
+    <string name="restricted_settings_steps">1. Open App info.\n2. Tap the three-dot menu in the top corner.\n3. Choose \"Allow restricted settings\".\n4. Return and enable the Accessibility service.</string>
+    <string name="restricted_settings_open_app_info">Open App info</string>
+</resources>
