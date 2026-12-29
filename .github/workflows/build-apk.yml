@@ -247,6 +247,7 @@ jobs:
           STATUS_VAD="FAIL"
           FAILED=0
 
+          # AAPT stores .gz assets decompressed without the suffix, so accept either APK entry name.
           # Capture listing once so grep -q early exit cannot trigger SIGPIPE under pipefail.
           APK_LISTING="$(unzip -l app/build/outputs/apk/debug/*.apk)"
 
