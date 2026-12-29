@@ -37,6 +37,7 @@ class VoiceImeService : InputMethodService() {
 
     @Volatile private var panelActive = false
     @Volatile private var allowCommit = false
+    private var imeSessionRequested = false
     private var stateJob: kotlinx.coroutines.Job? = null
 
     override fun onCreateInputView(): View {
@@ -105,9 +106,7 @@ class VoiceImeService : InputMethodService() {
         panelActive = false
         allowCommit = false
         ImeVisibility.setVisible(this, false)
-        if (runCatching { dictation.state.value.activeSource == "ime" }.getOrDefault(false)) {
-            dictation.stopAndFinalize()
-        }
+        discardImeSession()
         super.onFinishInputView(finishingInput)
     }
 
@@ -115,9 +114,7 @@ class VoiceImeService : InputMethodService() {
         panelActive = false
         allowCommit = false
         ImeVisibility.setVisible(this, false)
-        if (runCatching { dictation.state.value.activeSource == "ime" }.getOrDefault(false)) {
-            dictation.stopAndFinalize()
-        }
+        discardImeSession()
         super.onWindowHidden()
     }
 
@@ -139,19 +136,26 @@ class VoiceImeService : InputMethodService() {
 
     private fun startListening() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            imeSessionRequested = false
             permissionButton.visibility = View.VISIBLE
             micButton.visibility = View.GONE
             statusView.text = getString(R.string.ime_need_mic_permission)
             return
         }
+        val current = dictation.state.value
+        if ((current.status is DictationStatus.Listening || current.status is DictationStatus.Processing) &&
+            current.activeSource != "ime"
+        ) return
         permissionButton.visibility = View.GONE
         micButton.visibility = View.VISIBLE
+        imeSessionRequested = true
         allowCommit = true
         statusView.text = getString(R.string.ime_status_listening)
         dictation.start(source = "ime", onFinalResult = { text ->
             if (panelActive && allowCommit && text.isNotBlank()) {
                 currentInputConnection?.commitText(text, 1)
                 allowCommit = false
+                imeSessionRequested = false
                 panelActive = false
                 switchBackToPreviousKeyboard()
             }
@@ -180,6 +184,13 @@ class VoiceImeService : InputMethodService() {
         if (snapshot.status is DictationStatus.MissingMicPermission) {
             permissionButton.visibility = View.VISIBLE
             micButton.visibility = View.GONE
+        }
+    }
+
+    private fun discardImeSession() {
+        if (imeSessionRequested) {
+            imeSessionRequested = false
+            dictation.stopAndDiscard("ime")
         }
     }
 
