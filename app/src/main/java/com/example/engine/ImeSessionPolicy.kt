@@ -9,3 +9,10 @@ internal fun shouldDiscardImeResult(activeSource: String, requestedSource: Strin
 internal suspend fun awaitImeDiscardBeforeRestart(discardJob: kotlinx.coroutines.Job?) {
     discardJob?.join()
 }
+
+
+/** Cancel a queued IME restart as soon as the IME panel closes. */
+internal fun cancelImeRestartBeforeDiscard(restartJob: kotlinx.coroutines.Job?): kotlinx.coroutines.Job? {
+    restartJob?.cancel()
+    return null
+}
