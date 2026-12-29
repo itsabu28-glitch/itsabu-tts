@@ -218,6 +218,9 @@ jobs:
             file "${MODEL_FILES[@]}"
           fi
 
+      - name: Run JVM unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
       - name: Build Debug APK
