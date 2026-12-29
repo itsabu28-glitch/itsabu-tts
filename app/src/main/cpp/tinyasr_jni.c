@@ -227,8 +227,7 @@ Java_com_example_engine_TinyAsrEngine_nativeSessionNew(
     JNIEnv *env,
     jobject thiz,
     jlong handle,
-    jstring langs,
-    jstring start_lang,
+    jstring lang,
     jint beam,
     jboolean low_cpu
 ) {
@@ -237,38 +236,43 @@ Java_com_example_engine_TinyAsrEngine_nativeSessionNew(
         throw_java_exception(env, "java/lang/IllegalStateException", "tinyasr models handle is 0 (cannot create session)");
         return 0;
     }
-
-    const char *langs_cstr = NULL;
-    const char *start_lang_cstr = NULL;
-
-    if (langs != NULL) {
-        langs_cstr = (*env)->GetStringUTFChars(env, langs, NULL);
-        if (langs_cstr == NULL) {
-            throw_java_exception(env, "java/lang/OutOfMemoryError", "Failed reading langs string");
-            return 0;
-        }
-    }
-    if (start_lang != NULL) {
-        start_lang_cstr = (*env)->GetStringUTFChars(env, start_lang, NULL);
-        if (start_lang_cstr == NULL) {
-            if (langs != NULL && langs_cstr != NULL) {
-                (*env)->ReleaseStringUTFChars(env, langs, langs_cstr);
-            }
-            throw_java_exception(env, "java/lang/OutOfMemoryError", "Failed reading startLang string");
-            return 0;
-        }
+    if (lang == NULL) {
+        throw_java_exception(env, "java/lang/IllegalArgumentException", "A single language code is required (for example, uz)");
+        return 0;
     }
 
-    const char *effective_langs = (langs_cstr != NULL && langs_cstr[0] != '\0') ? langs_cstr : NULL;
-    const char *effective_start = (start_lang_cstr != NULL && start_lang_cstr[0] != '\0') ? start_lang_cstr : NULL;
+    const char *lang_cstr = (*env)->GetStringUTFChars(env, lang, NULL);
+    if (lang_cstr == NULL) {
+        throw_java_exception(env, "java/lang/OutOfMemoryError", "Failed reading language code");
+        return 0;
+    }
+
+    /* Accept a legacy comma-separated value defensively, but pass only its first code. */
+    const char *begin = lang_cstr;
+    while (*begin == ' ' || *begin == '\t' || *begin == '\r' || *begin == '\n') begin++;
+    const char *end = begin;
+    while (*end != '\0' && *end != ',') end++;
+    while (end > begin && (end[-1] == ' ' || end[-1] == '\t' || end[-1] == '\r' || end[-1] == '\n')) end--;
+    size_t lang_len = (size_t)(end - begin);
+    char lang_buf[128];
+    if (lang_len == 0 || lang_len >= sizeof(lang_buf)) {
+        (*env)->ReleaseStringUTFChars(env, lang, lang_cstr);
+        throw_java_exception(env, "java/lang/IllegalArgumentException",
+                             "Invalid language code: expected one non-empty code such as uz");
+        return 0;
+    }
+    memcpy(lang_buf, begin, lang_len);
+    lang_buf[lang_len] = '\0';
+    (*env)->ReleaseStringUTFChars(env, lang, lang_cstr);
+
     uint32_t beam_value = (beam > 0) ? (uint32_t)beam : 0U;
+    char err_buf[1024] = {0};
 
     pthread_mutex_lock(&g_tinyasr_mutex);
     const tinyasr_models *models = (const tinyasr_models *)(uintptr_t)handle;
-    char err_buf[1024] = {0};
     tinyasr_session *session = tinyasr_session_new(
         models,
-        effective_start ? effective_start : effective_langs,
+        lang_buf,
         monotonic_clock_seconds,
         beam_value,
         low_cpu ? 1 : 0,
@@ -277,18 +281,10 @@ Java_com_example_engine_TinyAsrEngine_nativeSessionNew(
     );
     pthread_mutex_unlock(&g_tinyasr_mutex);
 
-    if (start_lang != NULL && start_lang_cstr != NULL) {
-        (*env)->ReleaseStringUTFChars(env, start_lang, start_lang_cstr);
-    }
-    if (langs != NULL && langs_cstr != NULL) {
-        (*env)->ReleaseStringUTFChars(env, langs, langs_cstr);
-    }
-
     if (session == NULL) {
-        LOGE("tinyasr_session_new returned NULL (langs=%s, start_lang=%s)",
-             effective_langs ? effective_langs : "auto",
-             effective_start ? effective_start : "auto");
-        throw_java_exception(env, "java/lang/IllegalStateException", "tinyasr_session_new returned NULL");
+        const char *msg = err_buf[0] != '\0' ? err_buf : "tinyasr_session_new returned NULL without an error message";
+        LOGE("tinyasr_session_new failed for language %s: %s", lang_buf, msg);
+        throw_java_exception(env, "java/lang/IllegalStateException", msg);
         return 0;
     }
 
