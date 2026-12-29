@@ -110,7 +110,7 @@ class DictationSessionManager(
 
         activeCallback = onFinalResult
         discardRequestedSource = null
-        _state.value = _state.value.copy(activeSource = source)
+        if (source == "ime") _state.value = _state.value.copy(activeSource = source)
         recordJob?.cancel()
         recordJob = scope.launch {
             val settings = preferences.settings.first()
