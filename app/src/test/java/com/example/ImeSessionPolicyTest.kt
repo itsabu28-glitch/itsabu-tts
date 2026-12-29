@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.engine.awaitImeDiscardBeforeRestart
+import com.example.engine.cancelImeRestartBeforeDiscard
 import com.example.engine.shouldDiscardImeResult
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
@@ -40,5 +41,23 @@ class ImeSessionPolicyTest {
         discardFinished.complete(Unit)
         restartJob.join()
         assertTrue(restartStarted)
+    }
+    @Test fun discardRestartQueuedThenClosedAgainDoesNotStart() = runBlocking {
+        val discardFinished = CompletableDeferred<Unit>()
+        val discardJob = launch { discardFinished.await() }
+        var restartStarted = false
+
+        var queuedRestart: kotlinx.coroutines.Job? = launch(start = CoroutineStart.UNDISPATCHED) {
+            awaitImeDiscardBeforeRestart(discardJob)
+            restartStarted = true
+        }
+
+        queuedRestart = cancelImeRestartBeforeDiscard(queuedRestart)
+        discardFinished.complete(Unit)
+        discardJob.join()
+        queuedRestart?.join()
+
+        assertFalse(restartStarted)
+        assertTrue(queuedRestart == null)
     }
 }
