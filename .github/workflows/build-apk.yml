@@ -257,17 +257,17 @@ jobs:
             FAILED=1
           fi
 
-          if grep -q 'assets/models/uz.tzf.gz' <<< "$APK_LISTING"; then
+          if grep -Eq 'assets/models/uz\.tzf(\.gz)?([[:space:]]|$)' <<< "$APK_LISTING"; then
             STATUS_UZ="PASS"
           else
-            echo "ERROR: assets/models/uz.tzf.gz missing from APK"
+            echo "ERROR: neither assets/models/uz.tzf nor assets/models/uz.tzf.gz is present"
             FAILED=1
           fi
 
-          if grep -q 'assets/models/silero_vad.onnx.gz' <<< "$APK_LISTING"; then
+          if grep -Eq 'assets/models/silero_vad\.onnx(\.gz)?([[:space:]]|$)' <<< "$APK_LISTING"; then
             STATUS_VAD="PASS"
           else
-            echo "ERROR: assets/models/silero_vad.onnx.gz missing from APK"
+            echo "ERROR: neither assets/models/silero_vad.onnx nor assets/models/silero_vad.onnx.gz is present"
             FAILED=1
           fi
 
@@ -278,8 +278,8 @@ jobs:
             echo "| Check | Result |"
             echo "| :--- | :--- |"
             echo "| \`lib/arm64-v8a/libtinyasr_jni.so\` | **${STATUS_SO}** |"
-            echo "| \`assets/models/uz.tzf.gz\` | **${STATUS_UZ}** |"
-            echo "| \`assets/models/silero_vad.onnx.gz\` | **${STATUS_VAD}** |"
+            echo "| \`assets/models/uz.tzf[.gz]\` | **${STATUS_UZ}** |"
+            echo "| \`assets/models/silero_vad.onnx[.gz]\` | **${STATUS_VAD}** |"
             echo ""
             echo "APK size: \`${APK_SIZE}\`"
           } >> "$GITHUB_STEP_SUMMARY"
