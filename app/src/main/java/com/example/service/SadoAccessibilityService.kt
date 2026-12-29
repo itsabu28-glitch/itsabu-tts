@@ -49,8 +49,14 @@ class SadoAccessibilityService : AccessibilityService() {
             if (ImeVisibility.isVisible) {
                 cancelPendingHide()
                 bubbleManager?.hide()
-            } else {
+            } else if (
+                currentSettings.bubbleEnabled &&
+                PermissionHelper.canDrawOverlays(this@SadoAccessibilityService)
+            ) {
                 evaluateBubbleVisibility()
+            } else {
+                cancelPendingHide()
+                bubbleManager?.hide()
             }
         }
     }
