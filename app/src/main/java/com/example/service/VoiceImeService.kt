@@ -78,8 +78,13 @@ class VoiceImeService : InputMethodService() {
             setBackgroundColor(background)
         }
         ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, insets ->
-            val navigationBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-            view.setPadding(dp(12), dp(8), dp(12), dp(8) + navigationBottom)
+            val navigation = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            view.setPadding(
+                dp(12) + navigation.left,
+                dp(8) + navigation.top,
+                dp(12) + navigation.right,
+                dp(8) + navigation.bottom,
+            )
             insets
         }
         ViewCompat.requestApplyInsets(rootView)
@@ -109,14 +114,15 @@ class VoiceImeService : InputMethodService() {
         topRow.addView(settingsButton, LinearLayout.LayoutParams(dp(48), dp(48)))
         rootView.addView(topRow, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
 
+        val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         val center = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
+            orientation = if (landscape) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(dp(4), dp(4), dp(4), dp(4))
         }
         statusView = TextView(this).apply {
             text = getString(R.string.ime_status_ready)
-            textSize = 14f
+            textSize = if (landscape) 12f else 14f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(secondary)
             gravity = Gravity.CENTER
@@ -124,15 +130,19 @@ class VoiceImeService : InputMethodService() {
         }
         partialView = TextView(this).apply {
             text = getString(R.string.ime_partial_placeholder)
-            textSize = 16f
+            textSize = if (landscape) 14f else 16f
             setTextColor(primaryTextColor)
             gravity = Gravity.CENTER
-            minLines = 2
-            maxLines = 3
+            minLines = if (landscape || resources.configuration.screenWidthDp < 360) 1 else 2
+            maxLines = if (landscape) 2 else 3
             ellipsize = android.text.TextUtils.TruncateAt.END
             setPadding(dp(8), dp(4), dp(8), dp(8))
         }
-        val micSize = if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) 84 else 104
+        val micSize = when {
+            landscape -> 68
+            resources.configuration.screenWidthDp < 360 -> 76
+            else -> 104
+        }
         micButton = TextView(this).apply {
             text = "🎙"
             textSize = 34f
@@ -148,14 +158,29 @@ class VoiceImeService : InputMethodService() {
             visibility = View.GONE
             setOnClickListener { tap(this); openApp() }
         }
-        center.addView(statusView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-        center.addView(partialView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-        center.addView(micButton, LinearLayout.LayoutParams(dp(micSize), dp(micSize)).apply {
-            gravity = Gravity.CENTER
-            topMargin = dp(4)
-            bottomMargin = dp(4)
-        })
-        center.addView(micHelpButton, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        if (landscape) {
+            center.addView(micButton, LinearLayout.LayoutParams(dp(micSize), dp(micSize)).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                marginEnd = dp(8)
+            })
+            val infoColumn = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_VERTICAL
+                addView(statusView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                addView(partialView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                addView(micHelpButton, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            }
+            center.addView(infoColumn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+        } else {
+            center.addView(statusView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            center.addView(partialView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            center.addView(micButton, LinearLayout.LayoutParams(dp(micSize), dp(micSize)).apply {
+                gravity = Gravity.CENTER
+                topMargin = dp(4)
+                bottomMargin = dp(4)
+            })
+            center.addView(micHelpButton, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
         rootView.addView(center, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams(0, 0, 1f))
 
         val commaKey = textButton(",", surface, primaryTextColor, 48).apply {
