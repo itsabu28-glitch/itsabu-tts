@@ -88,7 +88,8 @@ jobs:
 
           echo "=== Building dkaraush/tinyasr with cargo-ndk ==="
           pushd tinyasr
-          cargo ndk -t arm64-v8a -o ../app/src/main/jniLibs build --release --features c-api
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android${ANDROID_API}-clang" \
+            cargo build --target "${RUST_TARGET}" --release --features c-api --lib
           popd
 
           echo "=== Copying tinyasr/include/tinyasr.h ==="
