@@ -69,7 +69,7 @@ class VoiceImeService : InputMethodService() {
     override fun onCreateInputView(): View {
         val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
-        val background = if (dark) 0xFF111827.toInt() else 0xFFF4F6FA.toInt()
+        val panelBackgroundColor = if (dark) 0xFF111827.toInt() else 0xFFF4F6FA.toInt()
         val surface = if (dark) 0xFF1F2937.toInt() else 0xFFFFFFFF.toInt()
         val primaryTextColor = if (dark) 0xFFF3F4F6.toInt() else 0xFF172033.toInt()
         val secondary = if (dark) 0xFFB8C2D2.toInt() else 0xFF566176.toInt()
@@ -80,7 +80,7 @@ class VoiceImeService : InputMethodService() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(dp(12), dp(8), dp(12), dp(8))
-            setBackgroundColor(background)
+            setBackgroundColor(panelBackgroundColor)
         }
         ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, insets ->
             val navigation = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
