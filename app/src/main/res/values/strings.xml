@@ -223,4 +223,17 @@
     <string name="restricted_settings_title">Android 13+ cheklangan sozlamalar</string>
     <string name="restricted_settings_steps">1. Ilova ma\'lumotlarini oching (App info).\n2. Yuqoridagi uch nuqtali menyuni bosing.\n3. «Allow restricted settings» bandini tanlang.\n4. Qaytib kelib, qulaylik xizmatini yoqing.</string>
     <string name="restricted_settings_open_app_info">Ilova ma\'lumotlarini ochish</string>
+    <string name="enable_voice_keyboard">Ovozli klaviaturani yoqish</string>
+    <string name="ime_label">itsabu TTS</string>
+    <string name="ime_status_listening">Tinglanmoqda…</string>
+    <string name="ime_status_ready">Ovozli kiritish</string>
+    <string name="ime_status_processing">Matn tayyorlanmoqda…</string>
+    <string name="ime_status_no_speech">Nutq aniqlanmadi</string>
+    <string name="ime_need_mic_permission">Mikrofon ruxsatini ilovada bering</string>
+    <string name="ime_open_app">Ilovani ochish</string>
+    <string name="ime_mic">Mikrofon</string>
+    <string name="ime_delete">O‘chirish</string>
+    <string name="ime_space">Bo‘sh joy</string>
+    <string name="ime_enter">Kiritish</string>
+    <string name="ime_back_keyboard">Klaviaturaga qaytish</string>
 </resources>
