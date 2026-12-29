@@ -265,13 +265,15 @@ Java_com_example_engine_TinyAsrEngine_nativeSessionNew(
 
     pthread_mutex_lock(&g_tinyasr_mutex);
     const tinyasr_models *models = (const tinyasr_models *)(uintptr_t)handle;
+    char err_buf[1024] = {0};
     tinyasr_session *session = tinyasr_session_new(
         models,
-        effective_langs,
-        effective_start,
+        effective_start ? effective_start : effective_langs,
         monotonic_clock_seconds,
         beam_value,
-        low_cpu ? 1 : 0
+        low_cpu ? 1 : 0,
+        err_buf,
+        sizeof(err_buf)
     );
     pthread_mutex_unlock(&g_tinyasr_mutex);
 
