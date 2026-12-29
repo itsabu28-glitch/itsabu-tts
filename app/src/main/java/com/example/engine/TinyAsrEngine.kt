@@ -38,6 +38,8 @@ data class EngineSelfTestReport(
     val nativeLibraryDir: String = "",
     val uzAssetPresent: Boolean = false,
     val vadAssetPresent: Boolean = false,
+    val uzAssetReadInfo: String = "not recorded",
+    val vadAssetReadInfo: String = "not recorded",
     val errorMessage: String? = null,
 ) {
     val modelsInAssets: Boolean
@@ -48,9 +50,11 @@ data class EngineSelfTestReport(
         appendLine("nativeLibraryDir: ${nativeLibraryDir.ifBlank { "(unknown)" }}")
         appendLine(
             "Models in assets: ${if (modelsInAssets) "YES" else "NO"} " +
-                "(uz.tzf.gz: ${if (uzAssetPresent) "YES" else "NO"}, " +
-                "silero_vad.onnx.gz: ${if (vadAssetPresent) "YES" else "NO"})",
+                "(uz.tzf.gz/uz.tzf: ${if (uzAssetPresent) "YES" else "NO"}, " +
+                "silero_vad.onnx.gz/silero_vad.onnx: ${if (vadAssetPresent) "YES" else "NO"})",
         )
+        appendLine("uz model asset read: $uzAssetReadInfo")
+        appendLine("Silero VAD asset read: $vadAssetReadInfo")
         appendLine("Library loaded: ${if (libraryLoaded) "YES" else "NO"}")
         appendLine("Models loaded: ${if (modelsLoaded) "YES" else "NO"}")
         appendLine("Languages: $languageCount${if (languages.isNotEmpty()) " (${languages.joinToString(", ")})" else ""}")
@@ -329,8 +333,11 @@ class TinyAsrEngine(private val context: Context) {
         val assetFiles = runCatching {
             context.assets.list("models")?.toSet().orEmpty()
         }.getOrDefault(emptySet())
-        val uzAsset = "uz.tzf.gz" in assetFiles
-        val vadAsset = "silero_vad.onnx.gz" in assetFiles
+        val uzAsset = "uz.tzf.gz" in assetFiles || "uz.tzf" in assetFiles
+        val vadAsset = "silero_vad.onnx.gz" in assetFiles || "silero_vad.onnx" in assetFiles
+
+        val uzReadInfo = modelManager.bundledAssetReadInfo("uz")
+        val vadReadInfo = modelManager.bundledAssetReadInfo("silero_vad")
 
         val libOk = ensureNativeLoaded()
         if (!libOk) {
@@ -344,6 +351,8 @@ class TinyAsrEngine(private val context: Context) {
                 nativeLibraryDir = nativeDir,
                 uzAssetPresent = uzAsset,
                 vadAssetPresent = vadAsset,
+                uzAssetReadInfo = uzReadInfo,
+                vadAssetReadInfo = vadReadInfo,
                 errorMessage = _lastLoadError.value ?: "libtinyasr_jni.so not loaded",
             )
         }
@@ -370,6 +379,8 @@ class TinyAsrEngine(private val context: Context) {
                 nativeLibraryDir = nativeDir,
                 uzAssetPresent = uzAsset,
                 vadAssetPresent = vadAsset,
+                uzAssetReadInfo = uzReadInfo,
+                vadAssetReadInfo = vadReadInfo,
                 errorMessage = msg,
             )
         }
@@ -386,6 +397,8 @@ class TinyAsrEngine(private val context: Context) {
                 nativeLibraryDir = nativeDir,
                 uzAssetPresent = uzAsset,
                 vadAssetPresent = vadAsset,
+                uzAssetReadInfo = uzReadInfo,
+                vadAssetReadInfo = vadReadInfo,
                 errorMessage = _lastLoadError.value ?: "nativeLoad failed",
             )
         }
