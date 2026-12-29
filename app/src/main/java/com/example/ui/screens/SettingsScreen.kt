@@ -73,6 +73,7 @@ fun SettingsScreen(
     onUiLanguageChange: (UiLanguage) -> Unit,
     onOpenOnboarding: () -> Unit,
     onOpenErrors: () -> Unit,
+    onOpenImeSettings: () -> Boolean,
 ) {
     val context = LocalContext.current
 
@@ -137,6 +138,11 @@ fun SettingsScreen(
                     icon = Icons.Rounded.HelpOutline,
                     label = stringResource(R.string.settings_show_tutorial),
                     onClick = onResetTutorial,
+                )
+                ActionRow(
+                    icon = Icons.Rounded.AccessibilityNew,
+                    label = stringResource(R.string.enable_voice_keyboard),
+                    onClick = { onOpenImeSettings() },
                 )
             }
 
