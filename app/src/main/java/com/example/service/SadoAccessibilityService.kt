@@ -1,10 +1,14 @@
 package com.example.service
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
@@ -39,9 +43,28 @@ class SadoAccessibilityService : AccessibilityService() {
     private var currentSettings: UserSettings = UserSettings()
     private var lastFocusedNode: AccessibilityNodeInfo? = null
     private var pendingHideJob: Job? = null
+    private var imeReceiverRegistered = false
+    private val imeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (ImeVisibility.isVisible) {
+                cancelPendingHide()
+                bubbleManager?.hide()
+            } else {
+                evaluateBubbleVisibility()
+            }
+        }
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        val filter = IntentFilter(ImeVisibility.ACTION_IME_VISIBILITY)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(imeReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(imeReceiver, filter)
+        }
+        imeReceiverRegistered = true
         val container = (application as SadoApplication).container
 
         bubbleManager = FloatingBubbleManager(
@@ -119,6 +142,11 @@ class SadoAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (ImeVisibility.isVisible) {
+            cancelPendingHide()
+            bubbleManager?.hide()
+            return
+        }
         event ?: return
         if (!currentSettings.bubbleEnabled || !PermissionHelper.canDrawOverlays(this)) {
             cancelPendingHide()
@@ -164,6 +192,10 @@ class SadoAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         cancelPendingHide()
+        if (imeReceiverRegistered) {
+            runCatching { unregisterReceiver(imeReceiver) }
+            imeReceiverRegistered = false
+        }
         bubbleManager?.destroy()
         BubbleForegroundService.stop(this)
         scope.cancel()
@@ -171,6 +203,10 @@ class SadoAccessibilityService : AccessibilityService() {
     }
 
     private fun evaluateBubbleVisibility() {
+        if (ImeVisibility.isVisible) {
+            bubbleManager?.hide()
+            return
+        }
         val keyboardTopY = findSoftKeyboardTopY()
         val isKeyboardOpen = keyboardTopY != null
         bubbleManager?.updateKeyboardTop(keyboardTopY)
@@ -201,6 +237,10 @@ class SadoAccessibilityService : AccessibilityService() {
     }
 
     private fun showBubbleNow() {
+        if (ImeVisibility.isVisible) {
+            bubbleManager?.hide()
+            return
+        }
         cancelPendingHide()
         bubbleManager?.show(showTutorialIfFirstTime = !currentSettings.bubbleTutorialShown)
     }
