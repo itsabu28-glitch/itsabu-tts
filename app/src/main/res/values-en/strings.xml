@@ -236,4 +236,21 @@
     <string name="ime_space">Space</string>
     <string name="ime_enter">Enter</string>
     <string name="ime_back_keyboard">Back to keyboard</string>
+
+    <string name="ime_keyboard_label">Keyboard</string>
+    <string name="ime_settings">Settings</string>
+    <string name="ime_mic_start">Start listening</string>
+    <string name="ime_mic_stop">Stop listening</string>
+    <string name="ime_partial_placeholder">Your speech will appear here</string>
+    <string name="ime_status_missing_model">Language model missing. Open the app to download a model.</string>
+    <string name="ime_status_native_missing">Speech engine is unavailable. Open the app.</string>
+    <string name="ime_status_error">Voice input failed. Open the app.</string>
+    <string name="ime_action_comma">Comma</string>
+    <string name="ime_action_period">Period</string>
+    <string name="ime_action_question">Question mark</string>
+    <string name="ime_action_space">Space</string>
+    <string name="ime_action_backspace">Backspace</string>
+    <string name="ime_action_enter">Perform field action</string>
+    <string name="ime_action_keyboard">Return to previous keyboard</string>
+    <string name="ime_action_settings">Open settings</string>
 </resources>

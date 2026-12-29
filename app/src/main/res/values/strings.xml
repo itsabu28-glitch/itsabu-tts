@@ -236,4 +236,21 @@
     <string name="ime_space">Bo‘sh joy</string>
     <string name="ime_enter">Kiritish</string>
     <string name="ime_back_keyboard">Klaviaturaga qaytish</string>
+
+    <string name="ime_keyboard_label">Klaviatura</string>
+    <string name="ime_settings">Sozlamalar</string>
+    <string name="ime_mic_start">Tinglashni boshlash</string>
+    <string name="ime_mic_stop">Tinglashni to‘xtatish</string>
+    <string name="ime_partial_placeholder">Nutqingiz shu yerda ko‘rinadi</string>
+    <string name="ime_status_missing_model">Til modeli topilmadi. Ilovadan model yuklab oling.</string>
+    <string name="ime_status_native_missing">Ovoz dvigateli tayyor emas. Ilovani oching.</string>
+    <string name="ime_status_error">Ovozli kiritishda xatolik. Ilovani oching.</string>
+    <string name="ime_action_comma">Vergul</string>
+    <string name="ime_action_period">Nuqta</string>
+    <string name="ime_action_question">So‘roq belgisi</string>
+    <string name="ime_action_space">Bo‘sh joy</string>
+    <string name="ime_action_backspace">Orqaga o‘chirish</string>
+    <string name="ime_action_enter">Maydon amalini bajarish</string>
+    <string name="ime_action_keyboard">Oldingi klaviaturaga qaytish</string>
+    <string name="ime_action_settings">Sozlamalarni ochish</string>
 </resources>

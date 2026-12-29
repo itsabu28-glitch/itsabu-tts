@@ -68,7 +68,7 @@ class DictationSessionManager(
     private var recordJob: Job? = null
     private var startTimestampMs: Long = 0L
     private val finalizationStarted = AtomicBoolean(false)
-    private var activeCallback: ((String) -> Unit)? = null
+    private val activeCallback = CallbackSlot<(String) -> Unit>()
     @Volatile private var discardRequestedSource: String? = null
     private var imeDiscardJob: Job? = null
     private var imeRestartJob: Job? = null
@@ -106,7 +106,24 @@ class DictationSessionManager(
                     imeRestartJob = scope.launch {
                         awaitImeDiscardBeforeRestart(pendingDiscard)
                         imeRestartJob = null
-                        start(source, onFinalResult)
+                        if (discardRequestedSource != "ime") start(source, onFinalResult)
+                    }
+                }
+                return
+            }
+
+            // A final callback can request the next phrase before the current recording
+            // coroutine has returned. Never overlap AudioRecord sessions.
+            val previousSession = recordJob
+            if (previousSession?.isActive == true &&
+                _state.value.status !is DictationStatus.Listening &&
+                _state.value.status !is DictationStatus.Processing
+            ) {
+                if (imeRestartJob?.isActive != true) {
+                    imeRestartJob = scope.launch {
+                        awaitImeDiscardBeforeRestart(previousSession)
+                        imeRestartJob = null
+                        if (discardRequestedSource != "ime") start(source, onFinalResult)
                     }
                 }
                 return
@@ -124,7 +141,7 @@ class DictationSessionManager(
             return
         }
 
-        activeCallback = onFinalResult
+        activeCallback.set(onFinalResult)
         discardRequestedSource = null
         if (source == "ime") _state.value = _state.value.copy(activeSource = source)
         recordJob?.cancel()
@@ -201,11 +218,12 @@ class DictationSessionManager(
 
             try {
                 recorder.recordStream(
-                    silenceTimeoutMs = settings.silenceTimeoutSec * 1000L,
+                    silenceTimeoutMs = silenceTimeoutForSource(source, settings.silenceTimeoutSec * 1000L),
+                    stopAfterSilenceWithoutSpeech = stopAfterSilenceWithoutSpeech(source),
                     onChunk = { samples, count ->
                         val partial = engine.push(samples, count)
                         if (partial != null && partial.text.isNotBlank()) {
-                            val processed = postProcess(partial.text, settings)
+                            val processed = postProcess(partial.text, settings, source)
                             _state.value = _state.value.copy(
                                 partialText = processed,
                                 wordTimestamps = partial.words,
@@ -241,7 +259,7 @@ class DictationSessionManager(
         if (!shouldDiscardImeResult(_state.value.activeSource, source)) return
         if (imeDiscardJob?.isActive == true) return
         discardRequestedSource = source
-        activeCallback = null
+        activeCallback.clear()
         val jobBeingDiscarded = recordJob
         recorder.stop()
         imeDiscardJob = scope.launch {
@@ -306,6 +324,7 @@ class DictationSessionManager(
         val result = engine.finish()
         val rawText = result?.text?.trim().orEmpty()
         if (rawText.isBlank()) {
+            activeCallback.clear()
             _state.value = _state.value.copy(
                 status = DictationStatus.NoSpeech,
                 partialText = "",
@@ -313,7 +332,7 @@ class DictationSessionManager(
             return
         }
 
-        val processed = postProcess(rawText, settings)
+        val processed = postProcess(rawText, settings, source)
         val durationMs = (System.currentTimeMillis() - startTimestampMs).coerceAtLeast(0L)
         val langInfo = TinyAsrCatalog.findByCode(settings.activeLanguageCode)
 
@@ -344,11 +363,11 @@ class DictationSessionManager(
             )
         }
 
-        activeCallback?.invoke(processed)
-        activeCallback = null
+        // Clear before invoking: the callback may synchronously queue the next IME session.
+        activeCallback.take()?.invoke(processed)
     }
 
-    private fun postProcess(text: String, settings: UserSettings): String {
+    private fun postProcess(text: String, settings: UserSettings, source: String): String {
         var result = text
         if (settings.voiceCommandsEnabled) {
             result = voiceCommandParser.parse(
@@ -357,7 +376,9 @@ class DictationSessionManager(
                 autoCapitalize = settings.autoCapitalization,
             )
         }
-        if (settings.activeLanguageCode.startsWith("uz")) {
+        // IME output preserves the user's exact new Uzbek Latin letters (ş ç ö ğ).
+        // Explicit script conversion remains available to the in-app and bubble flows.
+        if (source != "ime" && settings.activeLanguageCode.startsWith("uz")) {
             result = when (settings.scriptConversionMode) {
                 ScriptConversionMode.NONE -> result
                 ScriptConversionMode.TO_LATIN -> UzbekScriptConverter.cyrillicToLatin(result)

@@ -28,6 +28,7 @@ class AudioRecorderController {
         silenceTimeoutMs: Long,
         onChunk: suspend (samples: FloatArray, count: Int) -> Unit,
         onSilenceTimeout: suspend () -> Unit,
+        stopAfterSilenceWithoutSpeech: Boolean = false,
     ) = withContext(Dispatchers.IO) {
         val sampleRate = SAMPLE_RATE_HZ
         val minBuf = AudioRecord.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -75,7 +76,7 @@ class AudioRecorderController {
                                 lastSpeechMs = now
                             }
                             chunks.send(copiedChunk)
-                            if (sawSpeech && (now - lastSpeechMs) >= silenceTimeoutMs) {
+                            if ((sawSpeech || stopAfterSilenceWithoutSpeech) && (now - lastSpeechMs) >= silenceTimeoutMs) {
                                 silenceReached = true
                                 break
                             }
