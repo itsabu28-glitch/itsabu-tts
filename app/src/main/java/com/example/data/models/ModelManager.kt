@@ -179,6 +179,19 @@ class ModelManager(
         targetFile: File,
         modelCode: String,
     ): Boolean {
+        if (targetFile.exists() && targetFile.length() > 0L) {
+            val rawExists = runCatching { context.assets.open(rawAssetPath).use { } }.isSuccess
+            val usedAsset = if (rawExists) rawAssetPath else compressedAssetPath
+            val readMode = if (rawExists) "raw (cached)" else "gunzipped (cached)"
+            val info = "$usedAsset (${targetFile.length()} bytes, $readMode)"
+            bundledAssetReadInfo[modelCode] = info
+            CrashReporter.appendError(
+                context = context,
+                source = "ModelManager.assetRead",
+                message = "$modelCode model: $info",
+            )
+            return true
+        }
         val tmpFile = File(modelsDir, "${targetFile.name}.asset.tmp")
         return try {
             var usedAsset = rawAssetPath
