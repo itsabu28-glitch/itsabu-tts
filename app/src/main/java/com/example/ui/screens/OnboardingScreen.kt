@@ -78,6 +78,7 @@ fun OnboardingScreen(
     onOpenOverlaySettings: () -> Unit,
     onOpenAccessibilitySettings: () -> Boolean,
     onOpenAppInfoSettings: () -> Unit,
+    onOpenImeSettings: () -> Boolean,
     onFinish: () -> Unit,
 ) {
     var step by rememberSaveable { mutableIntStateOf(0) }
@@ -216,6 +217,13 @@ fun OnboardingScreen(
                                 }
                             }
                         }
+                    }
+
+                    OutlinedButton(
+                        onClick = { runCatching { onOpenImeSettings() } },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.enable_voice_keyboard))
                     }
 
                     Spacer(modifier = Modifier.height(20.dp))
