@@ -236,4 +236,21 @@
     <string name="ime_space">Пробел</string>
     <string name="ime_enter">Ввод</string>
     <string name="ime_back_keyboard">Вернуться к клавиатуре</string>
+
+    <string name="ime_keyboard_label">Клавиатура</string>
+    <string name="ime_settings">Настройки</string>
+    <string name="ime_mic_start">Начать запись</string>
+    <string name="ime_mic_stop">Остановить запись</string>
+    <string name="ime_partial_placeholder">Здесь появится распознанная речь</string>
+    <string name="ime_status_missing_model">Нет языковой модели. Откройте приложение и загрузите модель.</string>
+    <string name="ime_status_native_missing">Модуль распознавания недоступен. Откройте приложение.</string>
+    <string name="ime_status_error">Ошибка голосового ввода. Откройте приложение.</string>
+    <string name="ime_action_comma">Запятая</string>
+    <string name="ime_action_period">Точка</string>
+    <string name="ime_action_question">Вопросительный знак</string>
+    <string name="ime_action_space">Пробел</string>
+    <string name="ime_action_backspace">Удалить символ</string>
+    <string name="ime_action_enter">Выполнить действие поля</string>
+    <string name="ime_action_keyboard">Вернуться к предыдущей клавиатуре</string>
+    <string name="ime_action_settings">Открыть настройки</string>
 </resources>
