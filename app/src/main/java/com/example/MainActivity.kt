@@ -324,7 +324,12 @@ fun ItsabuTtsRoot(
                     onFinish = viewModel::completeOnboarding,
                 )
             } else {
-                var currentTab by rememberSaveable { mutableStateOf(SadoTab.HOME) }
+                var currentTab by rememberSaveable {
+                    mutableStateOf(
+                        if (activity.intent.getBooleanExtra("open_settings", false)) SadoTab.SETTINGS
+                        else SadoTab.HOME,
+                    )
+                }
                 val activeModel = remember(settings.activeLanguageCode) { viewModel.activeModelInfo() }
                 val activeReady = modelStates[activeModel.code] is ModelInstallState.Ready
                 val totalUsedBytes = remember(modelStates) { viewModel.totalStorageUsedBytes() }

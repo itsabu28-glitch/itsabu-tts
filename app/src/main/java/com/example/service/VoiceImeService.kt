@@ -67,7 +67,7 @@ class VoiceImeService : InputMethodService() {
             Configuration.UI_MODE_NIGHT_YES
         val background = if (dark) 0xFF111827.toInt() else 0xFFF4F6FA.toInt()
         val surface = if (dark) 0xFF1F2937.toInt() else 0xFFFFFFFF.toInt()
-        val text = if (dark) 0xFFF3F4F6.toInt() else 0xFF172033.toInt()
+        val primaryTextColor = if (dark) 0xFFF3F4F6.toInt() else 0xFF172033.toInt()
         val secondary = if (dark) 0xFFB8C2D2.toInt() else 0xFF566176.toInt()
         val accent = if (dark) 0xFF8AB4F8.toInt() else 0xFF245CC5.toInt()
 
@@ -88,7 +88,7 @@ class VoiceImeService : InputMethodService() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        val keyboardButton = textButton("⌨  " + getString(R.string.ime_keyboard_label), surface, text, 48).apply {
+        val keyboardButton = textButton("⌨  " + getString(R.string.ime_keyboard_label), surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_keyboard)
             setOnClickListener { tap(this); switchBackToPreviousKeyboard() }
         }
@@ -100,9 +100,9 @@ class VoiceImeService : InputMethodService() {
             maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
         }
-        val settingsButton = textButton("⚙", surface, text, 48).apply {
+        val settingsButton = textButton("⚙", surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_settings)
-            setOnClickListener { tap(this); openApp() }
+            setOnClickListener { tap(this); openSettings() }
         }
         topRow.addView(keyboardButton, LinearLayout.LayoutParams(0, dp(48), 0.9f))
         topRow.addView(languageView, LinearLayout.LayoutParams(0, dp(48), 1.2f))
@@ -125,7 +125,7 @@ class VoiceImeService : InputMethodService() {
         partialView = TextView(this).apply {
             text = getString(R.string.ime_partial_placeholder)
             textSize = 16f
-            setTextColor(text)
+            setTextColor(primaryTextColor)
             gravity = Gravity.CENTER
             minLines = 2
             maxLines = 3
@@ -158,28 +158,24 @@ class VoiceImeService : InputMethodService() {
         center.addView(micHelpButton, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         rootView.addView(center, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams(0, 0, 1f))
 
-        val actions = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-        }
-        actions.addView(textButton(",", surface, text, 48).apply {
+        val commaKey = textButton(",", surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_comma)
             setOnClickListener { tap(this); commitText(",") }
-        }, actionParams(1f))
-        actions.addView(textButton(".", surface, text, 48).apply {
+        }
+        val periodKey = textButton(".", surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_period)
             setOnClickListener { tap(this); commitText(".") }
-        }, actionParams(1f))
-        actions.addView(textButton("?", surface, text, 48).apply {
+        }
+        val questionKey = textButton("?", surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_question)
             setOnClickListener { tap(this); commitText("?") }
-        }, actionParams(1f))
-        actions.addView(textButton(getString(R.string.ime_space), surface, text, 48).apply {
+        }
+        val spaceKey = textButton(getString(R.string.ime_space), surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_space)
             textSize = 12f
             setOnClickListener { tap(this); commitText(" ") }
-        }, actionParams(1.8f))
-        val backspace = textButton("⌫", surface, text, 48).apply {
+        }
+        val backspace = textButton("⌫", surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_backspace)
             setOnClickListener { tap(this); deleteBackward() }
             setOnLongClickListener {
@@ -195,12 +191,45 @@ class VoiceImeService : InputMethodService() {
                 false
             }
         }
-        actions.addView(backspace, actionParams(1f))
-        actions.addView(textButton("↵", surface, text, 48).apply {
+        val enterKey = textButton("↵", surface, primaryTextColor, 48).apply {
             contentDescription = getString(R.string.ime_action_enter)
             setOnClickListener { tap(this); performEditorAction() }
-        }, actionParams(1f))
-        rootView.addView(actions, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
+        if (resources.configuration.screenWidthDp < 360) {
+            // Keep every key at least 48dp wide on narrow portrait screens.
+            val punctuationRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                addView(commaKey, actionParams(1f))
+                addView(periodKey, actionParams(1f))
+                addView(questionKey, actionParams(1f))
+            }
+            val utilityRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                addView(spaceKey, actionParams(2f))
+                addView(backspace, actionParams(1f))
+                addView(enterKey, actionParams(1f))
+            }
+            val actionRows = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(punctuationRow, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                addView(utilityRow, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            }
+            rootView.addView(actionRows, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        } else {
+            val actions = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                addView(commaKey, actionParams(1f))
+                addView(periodKey, actionParams(1f))
+                addView(questionKey, actionParams(1f))
+                addView(spaceKey, actionParams(1.8f))
+                addView(backspace, actionParams(1f))
+                addView(enterKey, actionParams(1f))
+            }
+            rootView.addView(actions, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
 
         refreshLanguageAndTheme()
         return rootView
@@ -414,6 +443,14 @@ class VoiceImeService : InputMethodService() {
         } else {
             connection.deleteSurroundingText(1, 0)
         }
+    }
+
+    private fun openSettings() {
+        startActivity(
+            Intent(this, MainActivity::class.java)
+                .putExtra("open_settings", true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        )
     }
 
     private fun openApp() {
