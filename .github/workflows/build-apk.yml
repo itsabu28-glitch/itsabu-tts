@@ -119,7 +119,7 @@ jobs:
           if [ -n "$STATIC_LIB" ]; then
             echo "=== Found static library: ${STATIC_LIB} ==="
             echo "Compiling app/src/main/cpp/tinyasr_jni.c -> libtinyasr_jni.so"
-            if ! "$CC" -shared -fPIC -O2 -std=c11 \
+            if ! "$CC" -shared -fPIC -O2 -std=c11 -Werror=incompatible-pointer-types \
               -Iapp/src/main/cpp/include \
               app/src/main/cpp/tinyasr_jni.c \
               "$STATIC_LIB" \
@@ -150,7 +150,7 @@ jobs:
             cp "$SHARED_LIB" "app/src/main/jniLibs/arm64-v8a/${SHARED_NAME}" 2>/dev/null || true
             LINK_FLAG="${SHARED_NAME#lib}"
             LINK_FLAG="${LINK_FLAG%.so}"
-            if ! "$CC" -shared -fPIC -O2 -std=c11 \
+            if ! "$CC" -shared -fPIC -O2 -std=c11 -Werror=incompatible-pointer-types \
               -Iapp/src/main/cpp/include \
               app/src/main/cpp/tinyasr_jni.c \
               -Lapp/src/main/jniLibs/arm64-v8a "-l${LINK_FLAG}" \
