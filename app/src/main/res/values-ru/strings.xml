@@ -223,4 +223,17 @@
     <string name="restricted_settings_title">Ограниченные настройки Android 13+</string>
     <string name="restricted_settings_steps">1. Откройте «О приложении» (App info).\n2. Нажмите меню из трёх точек.\n3. Выберите «Разрешить ограниченные настройки».\n4. Вернитесь и включите спец. возможности.</string>
     <string name="restricted_settings_open_app_info">О приложении</string>
+    <string name="enable_voice_keyboard">Включить голосовую клавиатуру</string>
+    <string name="ime_label">itsabu TTS</string>
+    <string name="ime_status_listening">Слушаю…</string>
+    <string name="ime_status_ready">Голосовой ввод</string>
+    <string name="ime_status_processing">Подготовка текста…</string>
+    <string name="ime_status_no_speech">Речь не распознана</string>
+    <string name="ime_need_mic_permission">Разрешите доступ к микрофону в приложении</string>
+    <string name="ime_open_app">Открыть приложение</string>
+    <string name="ime_mic">Микрофон</string>
+    <string name="ime_delete">Удалить</string>
+    <string name="ime_space">Пробел</string>
+    <string name="ime_enter">Ввод</string>
+    <string name="ime_back_keyboard">Вернуться к клавиатуре</string>
 </resources>
