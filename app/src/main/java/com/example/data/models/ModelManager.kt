@@ -116,6 +116,10 @@ class ModelManager(
     val states: StateFlow<Map<String, ModelInstallState>> = store.states
 
     private val activeJobs = ConcurrentHashMap<String, Job>()
+    private val bundledAssetReadInfo = ConcurrentHashMap<String, String>()
+
+    fun bundledAssetReadInfo(modelCode: String): String =
+        bundledAssetReadInfo[modelCode] ?: "not recorded"
 
     init {
         refreshFromDisk()
@@ -154,29 +158,46 @@ class ModelManager(
      */
     suspend fun ensureBundledModelsExtracted(): Boolean = withContext(Dispatchers.IO) {
         val asrOk = extractAssetIfMissing(
-            assetPath = "models/uz.tzf.gz",
+            rawAssetPath = "models/uz.tzf",
+            compressedAssetPath = "models/uz.tzf.gz",
             targetFile = File(modelsDir, "uz.tzf"),
+            modelCode = "uz",
         )
         val vadOk = extractAssetIfMissing(
-            assetPath = "models/${LanguageModelInfo.SILERO_VAD_FILE}",
+            rawAssetPath = "models/silero_vad.onnx",
+            compressedAssetPath = "models/${LanguageModelInfo.SILERO_VAD_FILE}",
             targetFile = File(modelsDir, LanguageModelInfo.SILERO_VAD_FILE.removeSuffix(".gz")),
+            modelCode = "silero_vad",
         )
         refreshFromDisk()
         asrOk && vadOk
     }
 
-    private fun extractAssetIfMissing(assetPath: String, targetFile: File): Boolean {
-        if (targetFile.exists() && targetFile.length() > 0L) {
-            return true
-        }
+    private fun extractAssetIfMissing(
+        rawAssetPath: String,
+        compressedAssetPath: String,
+        targetFile: File,
+        modelCode: String,
+    ): Boolean {
         val tmpFile = File(modelsDir, "${targetFile.name}.asset.tmp")
         return try {
-            context.assets.open(assetPath).use { assetIn ->
-                GZIPInputStream(assetIn).use { gzipIn ->
+            var usedAsset = rawAssetPath
+            var readMode = "raw"
+            val rawInput = try {
+                context.assets.open(rawAssetPath)
+            } catch (_: java.io.FileNotFoundException) {
+                usedAsset = compressedAssetPath
+                readMode = "gunzipped"
+                context.assets.open(compressedAssetPath)
+            }
+
+            rawInput.use { assetIn ->
+                val input = if (readMode == "gunzipped") GZIPInputStream(assetIn) else assetIn
+                input.use { modelIn ->
                     FileOutputStream(tmpFile).use { out ->
                         val buffer = ByteArray(32 * 1024)
                         while (true) {
-                            val read = gzipIn.read(buffer)
+                            val read = modelIn.read(buffer)
                             if (read == -1) break
                             out.write(buffer, 0, read)
                         }
@@ -192,6 +213,13 @@ class ModelManager(
                 tmpFile.copyTo(targetFile, overwrite = true)
                 tmpFile.delete()
             }
+            val info = "$usedAsset (${targetFile.length()} bytes, $readMode)"
+            bundledAssetReadInfo[modelCode] = info
+            CrashReporter.appendError(
+                context = context,
+                source = "ModelManager.assetRead",
+                message = "$modelCode model: $info",
+            )
             true
         } catch (ex: Throwable) {
             if (tmpFile.exists()) tmpFile.delete()
@@ -200,7 +228,7 @@ class ModelManager(
                 CrashReporter.appendError(
                     context = context,
                     source = "ModelManager.extractAsset",
-                    message = "Failed to extract bundled asset $assetPath",
+                    message = "Failed to extract bundled asset $rawAssetPath or $compressedAssetPath",
                     throwable = ex,
                 )
             }
