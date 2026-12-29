@@ -235,6 +235,9 @@ class DictationSessionManager(
      * the final-result callback. Existing in-app and bubble flows are unchanged.
      */
     fun stopAndDiscard(source: String) {
+        if (source == "ime") {
+            imeRestartJob = cancelImeRestartBeforeDiscard(imeRestartJob)
+        }
         if (!shouldDiscardImeResult(_state.value.activeSource, source)) return
         if (imeDiscardJob?.isActive == true) return
         discardRequestedSource = source
